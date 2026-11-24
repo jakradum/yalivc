@@ -4,7 +4,7 @@
     "title": "Yali Capital Fund",
     "numeral": "II",
     "subtitle": "A deep tech fund",
-    "version": "fund2-deck"
+    "version": "fund2-deck-v3.6"
   },
   "contents": {
     "title": "Contents",
@@ -330,7 +330,7 @@
   "fundIIKeyTerms": {
     "heading": "Fund II · Key Terms",
     "fundSizeLabel": "₹2,100 Crore (~$233M)",
-    "greenshoeLabel": "Greenshoe ₹900 Crore",
+    "greenshoeLabel": "+ ₹900 Crore Greenshoe",
     "fundTerm": "12 + 1 + 1",
     "investmentPeriodYears": 4
   },
@@ -339,19 +339,19 @@
     "allocation": [
       {
         "stage": "Seed",
-        "percent": 10,
+        "percent": 5,
         "note": "Initial stage"
       },
       {
-        "stage": "Stage Agnostic",
-        "percent": 90,
+        "stage": "Multistage",
+        "percent": 95,
         "note": "All stages"
       }
     ]
   },
   "fundIPortfolio": {
     "heading": "Fund I · Portfolio",
-    "asOf": "As of June 2026 · ₹ crores",
+    "asOf": "Valuations as of September 2026; Perceptyne and AmiT as of December 2026 · ₹ crores",
     "rows": [
       {
         "name": "4baseCare",
@@ -364,26 +364,28 @@
       {
         "name": "Perceptyne",
         "sector": "Robotics",
-        "invested": "11.8 Cr",
-        "moic": "1.00x",
-        "fmv": "11.8 Cr",
+        "invested": "26.88 Cr",
+        "moic": "1.84x",
+        "fmv": "49.57 Cr",
         "firstInvestment": "Oct 2024"
       },
       {
         "name": "C2i Semiconductors",
         "sector": "Fabless Semiconductor",
         "invested": "33.57 Cr",
-        "moic": "3.42x",
-        "fmv": "114.74 Cr",
-        "firstInvestment": "Oct 2024"
+        "moic": "7.67x",
+        "fmv": "257.54 Cr",
+        "firstInvestment": "Oct 2024",
+        "exited": true
       },
       {
         "name": "Tonbo Imaging",
         "sector": "Aerospace & Surveillance",
-        "invested": "60.0 Cr",
-        "moic": "1.00x",
-        "fmv": "60.0 Cr",
-        "firstInvestment": "Mar 2025"
+        "invested": "60.00 Cr",
+        "moic": "4.28x",
+        "fmv": "256.61 Cr",
+        "firstInvestment": "Mar 2025",
+        "exited": true
       },
       {
         "name": "PointAI",
@@ -408,14 +410,65 @@
         "moic": "1.00x",
         "fmv": "3.00 Cr",
         "firstInvestment": "Jan 2026"
+      },
+      {
+        "name": "Micropack",
+        "sector": "Smart Manufacturing",
+        "invested": "90.00 Cr",
+        "moic": "1.00x",
+        "fmv": "90.00 Cr",
+        "firstInvestment": "Aug 2026"
+      },
+      {
+        "name": "Ultraviolette",
+        "sector": "Smart Manufacturing",
+        "invested": "90.00 Cr",
+        "moic": "1.00x",
+        "fmv": "90.00 Cr",
+        "firstInvestment": "Sep 2026"
+      },
+      {
+        "name": "AmiT",
+        "sector": "Smart Manufacturing",
+        "invested": "20.00 Cr",
+        "moic": "1.00x",
+        "fmv": "20.00 Cr",
+        "firstInvestment": "Nov 2026"
       }
-    ]
+    ],
+    "fmvLabel": "FMV / Exit Value"
+  },
+  "fundIRealisedExits": {
+    "heading": "Fund I · Realised Exits",
+    "unit": "Amount in ₹ crores",
+    "rows": [
+      {
+        "name": "C2i Semiconductors",
+        "note": "Acquired by Infineon Technologies, October 2026",
+        "invested": "33.57",
+        "exitValue": "257.54",
+        "moic": "7.67x"
+      },
+      {
+        "name": "Tonbo Imaging",
+        "note": "Listed on the NSE, 23 October 2026",
+        "invested": "60.00",
+        "exitValue": "256.61",
+        "moic": "4.28x"
+      }
+    ],
+    "total": {
+      "invested": "93.57",
+      "exitValue": "514.16",
+      "moic": "5.49x"
+    }
   },
   "appendixPortfolio": {
     "companies": [
       {
         "name": "4baseCare",
         "sector": "Life Sciences",
+        "investmentStatus": "active",
         "description": "Precision oncology platform leveraging whole-exome sequencing and clinical datasets from underrepresented Indian populations. ICMR-collaborated pipeline targeting colorectal, lung, and breast cancer subtypes absent from Western cohorts. Clinico-genomic reports in clinical use at leading Indian cancer centres.",
         "metrics": [
           {
@@ -436,31 +489,31 @@
           },
           {
             "label": "Ownership",
-            "value": "15.4%"
+            "value": "14.05%"
           },
           {
             "label": "Stage",
-            "value": "Series A"
+            "value": "Series B"
           }
-        ],
-        "investmentStatus": "active"
+        ]
       },
       {
         "name": "Perceptyne",
         "sector": "Robotics",
+        "investmentStatus": "active",
         "description": "Full-stack humanoid and dextrous robot systems. PR-9D single-arm (9-DoF) and PR-34D dual-arm (34-DoF) platforms with proprietary tactile-sensing hardware trained on in-house manipulation datasets. Targeting automotive, electronics, and precision assembly lines.",
         "metrics": [
           {
             "label": "Invested",
-            "value": "11.8 Cr"
+            "value": "26.88 Cr"
           },
           {
             "label": "FMV",
-            "value": "11.8 Cr"
+            "value": "49.57 Cr"
           },
           {
             "label": "MOIC",
-            "value": "1.00x"
+            "value": "1.84x"
           },
           {
             "label": "First Investment",
@@ -468,18 +521,18 @@
           },
           {
             "label": "Ownership",
-            "value": "12.8%"
+            "value": "12.49%"
           },
           {
             "label": "Stage",
-            "value": "Seed"
+            "value": "Series A"
           }
-        ],
-        "investmentStatus": "active"
+        ]
       },
       {
         "name": "C2i Semiconductors",
         "sector": "Fabless Semiconductor",
+        "investmentStatus": "exited",
         "description": "Digital power management ICs for AI data center infrastructure. Proprietary controllers delivering 40% efficiency improvement over analog alternatives, reducing total rack power consumption. First silicon in production; Series A co-led by Yali with anchor institutional LP participation.",
         "metrics": [
           {
@@ -487,12 +540,12 @@
             "value": "33.57 Cr"
           },
           {
-            "label": "FMV",
-            "value": "114.74 Cr"
+            "label": "Exit Value",
+            "value": "257.54 Cr"
           },
           {
             "label": "MOIC",
-            "value": "3.42x"
+            "value": "7.67x"
           },
           {
             "label": "First Investment",
@@ -500,31 +553,31 @@
           },
           {
             "label": "Ownership",
-            "value": "29.2%"
+            "value": "20.61%"
           },
           {
             "label": "Stage",
-            "value": "Seed"
+            "value": "Series A"
           }
-        ],
-        "investmentStatus": "exited"
+        ]
       },
       {
         "name": "Tonbo Imaging",
         "sector": "Aerospace & Surveillance",
-        "description": "AI-powered electro-optical and infrared sensor systems for defence and ISR. Export-qualified product line deployed with the Indian Army and global OEM customers. Active Series D follow-on in process; expanding IP base into high-power microwave directed energy applications.",
+        "investmentStatus": "exited",
+        "description": "AI-powered electro-optical and infrared sensor systems for defence and ISR. Export-qualified product line deployed with the Indian Army and global OEM customers. Listed on the National Stock Exchange (NSE) on 23 October 2026. Expanding IP base into high-power microwave directed energy applications.",
         "metrics": [
           {
             "label": "Invested",
-            "value": "60.0 Cr"
+            "value": "60.00 Cr"
           },
           {
-            "label": "FMV",
-            "value": "60.0 Cr"
+            "label": "Exit Value",
+            "value": "256.61 Cr"
           },
           {
             "label": "MOIC",
-            "value": "1.00x"
+            "value": "4.28x"
           },
           {
             "label": "First Investment",
@@ -532,18 +585,18 @@
           },
           {
             "label": "Ownership",
-            "value": "4.2%"
+            "value": "4.19%"
           },
           {
             "label": "Stage",
             "value": "Series D"
           }
-        ],
-        "investmentStatus": "active"
+        ]
       },
       {
         "name": "PointAI",
         "sector": "Artificial Intelligence",
+        "investmentStatus": "active",
         "description": "GenAI-powered spatial commerce platform enabling customers to visualise and interact with physical products in 3D before purchase. Integrates with existing e-commerce product catalogues; deployment active with consumer electronics and furniture retailers. Reduces returns rate and increases conversion on high-consideration purchases.",
         "metrics": [
           {
@@ -564,18 +617,18 @@
           },
           {
             "label": "Ownership",
-            "value": "10.3%"
+            "value": "10.31%"
           },
           {
             "label": "Stage",
             "value": "Seed"
           }
-        ],
-        "investmentStatus": "active"
+        ]
       },
       {
         "name": "LatentForce",
         "sector": "Artificial Intelligence",
+        "investmentStatus": "active",
         "description": "Enterprise code modernisation using AI and automation. Platform analyses legacy codebases (COBOL, Fortran, Java EE) and generates modernised equivalents with automated test coverage and regression validation. Series A fundraise in progress. Target customers: large financial institutions and public-sector IT departments.",
         "metrics": [
           {
@@ -596,18 +649,18 @@
           },
           {
             "label": "Ownership",
-            "value": "15.4%"
+            "value": "15.38%"
           },
           {
             "label": "Stage",
             "value": "Seed"
           }
-        ],
-        "investmentStatus": "active"
+        ]
       },
       {
         "name": "DeepLase",
         "sector": "Smart Manufacturing",
+        "investmentStatus": "active",
         "description": "IIT-Delhi spin-out with proprietary fiber laser and photonics IP developed over eight years. Applications span directed energy weapons, industrial precision cutting, and free-space optical (FSO) secure communications. iDEX-funded prototype delivered to DRDO; strategic interest from Indian defence primes and allied government labs.",
         "metrics": [
           {
@@ -628,14 +681,109 @@
           },
           {
             "label": "Ownership",
-            "value": "9.4%"
+            "value": "9.38%"
           },
           {
             "label": "Stage",
             "value": "Seed"
           }
-        ],
-        "investmentStatus": "active"
+        ]
+      },
+      {
+        "name": "Micropack",
+        "sector": "Smart Manufacturing",
+        "investmentStatus": "active",
+        "description": "A leader in professional grade PCB manufacturing",
+        "metrics": [
+          {
+            "label": "Invested",
+            "value": "90.00 Cr"
+          },
+          {
+            "label": "FMV",
+            "value": "90.00 Cr"
+          },
+          {
+            "label": "MOIC",
+            "value": "1.00x"
+          },
+          {
+            "label": "First Investment",
+            "value": "Aug 2026"
+          },
+          {
+            "label": "Ownership",
+            "value": "~6%"
+          },
+          {
+            "label": "Stage",
+            "value": "Secondary"
+          }
+        ]
+      },
+      {
+        "name": "Ultraviolette",
+        "sector": "Smart Manufacturing",
+        "investmentStatus": "active",
+        "description": "India's high-performance electric motorcycle company",
+        "metrics": [
+          {
+            "label": "Invested",
+            "value": "90.00 Cr"
+          },
+          {
+            "label": "FMV",
+            "value": "90.00 Cr"
+          },
+          {
+            "label": "MOIC",
+            "value": "1.00x"
+          },
+          {
+            "label": "First Investment",
+            "value": "Sep 2026"
+          },
+          {
+            "label": "Ownership",
+            "value": "2.57%"
+          },
+          {
+            "label": "Stage",
+            "value": "Series E"
+          }
+        ]
+      },
+      {
+        "name": "AmiT",
+        "sector": "Smart Manufacturing",
+        "investmentStatus": "active",
+        "description": "Industry 4.0 and IIoT products for manufacturers. Part of the Ace Micromatic Group, India's largest CNC machine tool builder, AmiT connects shop-floor machines to give real-time production and equipment effectiveness analytics and live dashboards of factory performance.",
+        "metrics": [
+          {
+            "label": "Invested",
+            "value": "20.00 Cr"
+          },
+          {
+            "label": "FMV",
+            "value": "20.00 Cr"
+          },
+          {
+            "label": "MOIC",
+            "value": "1.00x"
+          },
+          {
+            "label": "First Investment",
+            "value": "Nov 2026"
+          },
+          {
+            "label": "Ownership",
+            "value": "20%"
+          },
+          {
+            "label": "Stage",
+            "value": "Series A"
+          }
+        ]
       }
     ]
   },
@@ -643,7 +791,7 @@
     "4basecare": "Precision oncology platform leveraging whole-exome sequencing and clinical datasets from underrepresented Indian populations. ICMR-collaborated pipeline targeting colorectal, lung, and breast cancer subtypes absent from Western cohorts. Clinico-genomic reports in clinical use at leading Indian cancer centres.",
     "perceptyne-robotics": "Full-stack humanoid and dextrous robot systems. PR-9D single-arm (9-DoF) and PR-34D dual-arm (34-DoF) platforms with proprietary tactile-sensing hardware trained on in-house manipulation datasets. Targeting automotive, electronics, and precision assembly lines.",
     "c2i": "Digital power management ICs for AI data center infrastructure. Proprietary controllers delivering 40% efficiency improvement over analog alternatives, reducing total rack power consumption. First silicon in production; Series A co-led by Yali with anchor institutional LP participation.",
-    "tonbo-imaging-india-limited": "AI-powered electro-optical and infrared sensor systems for defence and ISR. Export-qualified product line deployed with the Indian Army and global OEM customers. Active Series D follow-on in process; expanding IP base into high-power microwave directed energy applications.",
+    "tonbo-imaging-india-limited": "AI-powered electro-optical and infrared sensor systems for defence and ISR. Export-qualified product line deployed with the Indian Army and global OEM customers. Listed on the National Stock Exchange (NSE) on 23 October 2026. Expanding IP base into high-power microwave directed energy applications.",
     "pointai": "GenAI-powered spatial commerce platform enabling customers to visualise and interact with physical products in 3D before purchase. Integrates with existing e-commerce product catalogues; deployment active with consumer electronics and furniture retailers. Reduces returns rate and increases conversion on high-consideration purchases.",
     "latentforce": "Enterprise code modernisation using AI and automation. Platform analyses legacy codebases (COBOL, Fortran, Java EE) and generates modernised equivalents with automated test coverage and regression validation. Series A fundraise in progress. Target customers: large financial institutions and public-sector IT departments.",
     "deeplase": "IIT-Delhi spin-out with proprietary fiber laser and photonics IP developed over eight years. Applications span directed energy weapons, industrial precision cutting, and free-space optical (FSO) secure communications. iDEX-funded prototype delivered to DRDO; strategic interest from Indian defence primes and allied government labs.",
@@ -736,56 +884,100 @@
     "website": "yali.vc"
   },
   "fundIStats": {
-    "heading": "Fund I · As of June 2026",
+    "heading": "Fund I · Fund Snapshot",
     "unit": "Amount in ₹ crores",
+    "columns": [
+      "As of Sep '26",
+      "Current"
+    ],
     "rows": [
       {
         "label": "First close date",
-        "value": "15 Jul '24"
+        "values": [
+          "15 Jul '24",
+          "15 Jul '24"
+        ]
       },
       {
         "label": "Final close date",
-        "value": "14 Jul '25"
+        "values": [
+          "14 Jul '25",
+          "14 Jul '25"
+        ]
       },
       {
-        "label": "Combined fund size",
-        "value": "893.00"
+        "label": "Fund size at final close",
+        "values": [
+          "879.44",
+          "879.44"
+        ]
       },
       {
         "label": "Amount drawn down",
-        "value": "216.08"
+        "values": [
+          "452.94",
+          "452.94"
+        ]
       },
       {
         "label": "Total invested in portfolio",
-        "value": "186.54"
+        "values": [
+          "366.55",
+          "401.63"
+        ]
       },
       {
-        "label": "Fair Market Value of portfolio investments (incl. realised value)",
-        "value": "336.89"
+        "label": "Fair Market Value of portfolio investments",
+        "values": [
+          "856.31",
+          "377.23"
+        ]
+      },
+      {
+        "label": "Realised proceeds from exits",
+        "values": [
+          "0.00",
+          "514.16"
+        ]
       },
       {
         "label": "Number of portfolio companies",
-        "value": "7"
+        "span": "10 (8 active, 2 exited)"
       },
       {
         "label": "Amount returned (incl. passive income)",
-        "value": "1.17"
+        "values": [
+          "1.17",
+          "514.52"
+        ]
       },
       {
         "label": "MOIC",
-        "value": "1.81x"
+        "values": [
+          "2.34x",
+          "2.22x"
+        ]
       },
       {
         "label": "TVPI",
-        "value": "1.54x"
-      },
-      {
-        "label": "RVPI",
-        "value": "1.53x"
+        "values": [
+          "2.00x",
+          "2.00x"
+        ]
       },
       {
         "label": "DPI",
-        "value": "0.0100x"
+        "values": [
+          "0.00x",
+          "1.14x"
+        ]
+      },
+      {
+        "label": "RVPI",
+        "values": [
+          "1.99x",
+          "0.86x"
+        ]
       }
     ]
   },
@@ -793,45 +985,45 @@
     "heading": "Portfolio Investments by Sector",
     "slices": [
       {
+        "label": "Smart Manufacturing",
+        "amount": "203.00",
+        "value": 203.0,
+        "percent": "50.54",
+        "color": "#830d35"
+      },
+      {
         "label": "Aerospace & Surveillance",
         "amount": "60.00",
         "value": 60,
-        "percent": "32.16",
-        "color": "#830d35"
+        "percent": "14.94",
+        "color": "#bb3e68"
       },
       {
         "label": "Artificial Intelligence",
         "amount": "42.80",
         "value": 42.8,
-        "percent": "22.94",
-        "color": "#bb3e68"
+        "percent": "10.66",
+        "color": "#d65d85"
       },
       {
         "label": "Life Sciences",
         "amount": "35.38",
         "value": 35.38,
-        "percent": "18.97",
-        "color": "#d65d85"
+        "percent": "8.81",
+        "color": "#db90a9"
       },
       {
         "label": "Fabless Semiconductor",
         "amount": "33.57",
         "value": 33.57,
-        "percent": "18.00",
-        "color": "#db90a9"
-      },
-      {
-        "label": "Robotics",
-        "amount": "11.80",
-        "value": 11.8,
-        "percent": "6.33",
+        "percent": "8.36",
         "color": "#f4c0d4"
       },
       {
-        "label": "Smart Manufacturing",
-        "amount": "3.00",
-        "value": 3,
-        "percent": "1.61",
+        "label": "Robotics",
+        "amount": "26.88",
+        "value": 26.88,
+        "percent": "6.69",
         "color": "#fae3ec"
       }
     ]
@@ -841,15 +1033,15 @@
     "sub": "From inbound pitch\nto portfolio",
     "stats": [
       {
-        "value": "1,000+",
+        "value": "1,800+",
         "label": "Companies inbound"
       },
       {
-        "value": "336",
+        "value": "542",
         "label": "Evaluated in CRM"
       },
       {
-        "value": "7",
+        "value": "10",
         "label": "Portfolio investments"
       }
     ]
@@ -887,16 +1079,10 @@
     "heading": "Fund I · Near-term Deployment",
     "items": [
       {
-        "label": "Smart Manufacturing · 1 company",
-        "amount": 20,
-        "description": "Preparing to invest in 1 smart manufacturing company in the current deployment cycle.",
+        "label": "Specialty chemicals · 1 company",
+        "amount": 45,
+        "description": "Term sheet pending with a specialty chemicals company.",
         "accent": "crimson"
-      },
-      {
-        "label": "Perceptyne · Follow-on",
-        "amount": 15,
-        "description": "Follow-on round in Perceptyne (Robotics), reinforcing conviction in our existing portfolio.",
-        "accent": "ink"
       }
     ],
     "totalLabel": "Combined"
