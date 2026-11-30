@@ -13,6 +13,7 @@ export default function Footer() {
       <Link href="/contact" aria-label="Contact">Press inquiries</Link>
       <Link href="https://www.linkedin.com/company/yali-capital/" target='_blank'>Follow us on LinkedIn</Link>
       <Link href="/investor-relations">Investor Relations</Link>
+      <Link href="/investor-relations/gift-ifsc/">GIFT IFSC Disclosures</Link>
       <Link href="/newsroom/press-downloads">Media kit</Link>
     </>
   );
