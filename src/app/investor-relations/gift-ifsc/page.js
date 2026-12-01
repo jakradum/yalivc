@@ -10,13 +10,13 @@ import { Gridsvg } from '../../components/icons/background svgs/gridsvg';
 
 export const revalidate = 300;
 
-const LAST_UPDATED = '30 November 2026';
+const LAST_UPDATED = '1 December 2026';
 
 const ADDRESS =
   'Unit No. B-129, Ground Floor, Nila Spaces, Plot No. T1–T4, Road 1A, Block 11, Zone 1, SEZ-PA, GIFT City, Gandhinagar, Gujarat, India 382355';
 
 export const metadata = {
-  title: 'GIFT IFSC Regulatory Disclosures | Yali Partners LLP (IFSC Branch)',
+  title: 'IFSC Regulatory Disclosures | Yali Partners LLP (IFSC Branch)',
   description:
     'Regulatory disclosures for Yali Partners LLP (IFSC Branch), a Registered Fund Management Entity (Non-Retail) with IFSCA, Registration No. IFSCA/FME/II/2024-25/123.',
   alternates: { canonical: 'https://yali.vc/investor-relations/gift-ifsc/' },
@@ -38,7 +38,7 @@ const PROVIDERS = [
   },
   {
     role: 'Fund Administrator',
-    name: 'Avega Business Solutions Private Limited',
+    name: 'Avegapro Fund Services LLP',
     address: '#118, 1, 80 Feet Rd, 8th Cross, HAL 2nd Stage, Indiranagar, Bengaluru, Karnataka 560008',
     email: 'satish@avegapro.com',
   },
@@ -120,7 +120,7 @@ export default async function GiftIfsc() {
         </div>
         <div className={styles.heroInner}>
           <Heading as="h1" light>
-            GIFT IFSC Regulatory Disclosures
+            IFSC Regulatory Disclosures
           </Heading>
           <p className={styles.heroEntity}>Yali Partners LLP (IFSC Branch)</p>
           <dl className={styles.stats}>
@@ -150,7 +150,7 @@ export default async function GiftIfsc() {
             <p className={styles.body}>
               Yali Partners LLP (IFSC Branch) (the &ldquo;FME&rdquo;) is registered with the International Financial
               Services Centres Authority (&ldquo;IFSCA&rdquo;) as a Registered Fund Management Entity (Non-Retail) under
-              the IFSCA (Fund Management) Regulations, 2022.
+              the applicable IFSCA (Fund Management) Regulations.
             </p>
             <Rows
               rows={[
@@ -161,7 +161,7 @@ export default async function GiftIfsc() {
                 ['Place of registration', 'Gandhinagar, Gujarat, India'],
                 [
                   'Regulatory framework',
-                  'International Financial Services Centres Authority Act, 2019 and IFSCA (Fund Management) Regulations, 2022, as amended from time to time',
+                  'International Financial Services Centres Authority Act, 2019 and the applicable IFSCA (Fund Management) Regulations, as amended from time to time',
                 ],
               ]}
             />
@@ -303,7 +303,22 @@ export default async function GiftIfsc() {
             <p className={styles.body}>Last updated on {LAST_UPDATED}.</p>
           </Section>
 
-          <Section n="A" id="annexure" title="Annexure: Certificate of Registration">
+          <Section
+            n="A"
+            id="annexure"
+            title="Annexure: Certificate of Registration"
+            foot={
+              <a
+                href="/documents/yali-partners-ifsc-certificate-of-registration.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.docLink}
+              >
+                <span>Certificate of Registration, 2 July 2024</span>
+                <span className={styles.docType}>PDF</span>
+              </a>
+            }
+          >
             <p className={styles.body}>
               Certificate of Registration issued by the International Financial Services Centres Authority to Yali
               Partners LLP (IFSC Branch), bearing Registration No. IFSCA/FME/II/2024-25/123.
