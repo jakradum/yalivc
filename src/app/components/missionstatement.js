@@ -12,6 +12,7 @@ export default function MissionStatement({ stats = {} }) {
   const {
     categoryCount = 6,
     companyCount = 3,
+    exitedCount = 0,
     collectiveExperience = 60,
     location = 'Bangalore',
   } = stats;
@@ -68,7 +69,7 @@ export default function MissionStatement({ stats = {} }) {
             </div>
             <div className={missionStyles.statCell}>
               <span className={missionStyles.statValue}>{companyCount}</span>
-              <span className={missionStyles.statLabel}>Portfolio companies</span>
+              <span className={missionStyles.statLabel}>Active companies, {exitedCount} exited</span>
             </div>
             <div className={missionStyles.statCell}>
               <span className={missionStyles.statValue}>{collectiveExperience}</span>

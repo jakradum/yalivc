@@ -107,7 +107,7 @@ export default async function Investments() {
           <div className={invStyles.heroStats}>
             <div>
               <strong className={invStyles.statValue}>{siteStats.companyCount}</strong>
-              <p className={invStyles.statLabel}>Portfolio companies</p>
+              <p className={invStyles.statLabel}>Active companies, {siteStats.exitedCount ?? 0} exited</p>
             </div>
             <div>
               <strong className={invStyles.statValue}>6</strong>

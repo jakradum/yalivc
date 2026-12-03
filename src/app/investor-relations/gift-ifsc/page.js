@@ -76,9 +76,11 @@ function Rows({ rows }) {
 function Heading({ children, as: Tag = 'h2', light = false }) {
   return (
     <div className={`${styles.heading} ${light ? styles.headingLight : ''}`}>
-      <ViewfinderIcon />
-      <Tag>{children}</Tag>
-      <ViewfinderIcon />
+      <div className={styles.headingFrame}>
+        <ViewfinderIcon />
+        <Tag>{children}</Tag>
+        <ViewfinderIcon />
+      </div>
     </div>
   );
 }
@@ -236,8 +238,8 @@ export default async function GiftIfsc() {
             foot={
               policy && (
                 <a href={policy.fileUrl} target="_blank" rel="noopener noreferrer" className={styles.docLink}>
-                  <span>Complaint Handling and Grievance Redressal Policy</span>
-                  <span className={styles.docType}>PDF</span>
+                  <span className={styles.docLinkTitle}>Complaint Handling and Grievance Redressal Policy</span>
+                  <span className={styles.docType}>Open PDF</span>
                 </a>
               )
             }
@@ -314,8 +316,8 @@ export default async function GiftIfsc() {
                 rel="noopener noreferrer"
                 className={styles.docLink}
               >
-                <span>Certificate of Registration, 2 July 2024</span>
-                <span className={styles.docType}>PDF</span>
+                <span className={styles.docLinkTitle}>Certificate of Registration, 2 July 2024</span>
+                <span className={styles.docType}>Open PDF</span>
               </a>
             }
           >

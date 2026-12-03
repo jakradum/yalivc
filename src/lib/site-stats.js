@@ -9,6 +9,7 @@ import { client } from '@/sanity/client';
 /**
  * Returns live counts derived from Sanity.
  * - companyCount: companies visible on main site (showOnMainWebsite == true)
+ * - exitedCount: visible companies Yali has exited
  * - categoryCount: unique categories represented by those companies
  */
 export async function getSiteStats() {
@@ -25,10 +26,12 @@ export async function getSiteStats() {
   const activeCount = list.filter(
     (c) => c.investmentStatus !== 'exited' && c.investmentStatus !== 'written-off'
   ).length;
+  const exitedCount = list.filter((c) => c.investmentStatus === 'exited').length;
   const unique = new Set(list.map((c) => c.category).filter(Boolean));
 
   return {
     companyCount: activeCount,
+    exitedCount,
     categoryCount: unique.size,
     collectiveExperience: fundSettings?.collectiveExperience ?? 60,
     location: fundSettings?.location ?? 'Bangalore',
