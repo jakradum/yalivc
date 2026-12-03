@@ -8,7 +8,7 @@
       "schedule": "0 9 * * 1"
     },
     {
-      "path": "/api/cron/leave-digest",
+      "path": "/api/cron/leave-digest/",
       "schedule": "30 5 * * 1"
     }
   ]
