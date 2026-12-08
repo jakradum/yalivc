@@ -1,0 +1,25 @@
+/* Phone layout for /access and its guide. Desktop keeps the shared team styles. */
+.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.btnRow { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .formRow { grid-template-columns: 1fr; gap: 0; }
+  .btnRow > button { flex: 1 1 auto; min-height: 44px; }
+  .tableWrap { overflow: visible; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; box-sizing: border-box; }
+  .table thead { display: none; }
+  .table tr { border: 1px solid #c9c3bb; background: rgba(255, 255, 255, 0.7); padding: 10px 12px; margin-bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  .table td { border: none !important; padding: 2px 0 !important; }
+  .table td.person, .table td.mail { grid-column: 1 / -1; word-break: break-all; }
+  .table td.mail { font-size: 12px !important; color: #595959; margin-bottom: 8px; }
+  .table td.lpCell::before { content: 'LP report'; display: block; font-size: 11px; color: #6b6b6b; margin-bottom: 4px; }
+  .table td.drCell::before { content: 'Data room'; display: block; font-size: 11px; color: #6b6b6b; margin-bottom: 4px; }
+  .table td button { width: 100%; min-height: 44px; }
+}
+
+.saveBar { position: sticky; bottom: 0; z-index: 5; background: #fff; border: 1px solid #363636; border-top: 3px solid #830d35; padding: 12px 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 13px; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); }
+.saveBtns { display: flex; gap: 8px; margin-top: 8px; }
+.summary { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; max-height: 40vh; overflow: auto; }
+@media (max-width: 640px) { .saveBar { padding: 12px; } .saveBtns { width: 100%; } .saveBtns > button { flex: 1; min-height: 44px; } }
