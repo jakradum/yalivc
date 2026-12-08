@@ -59,6 +59,10 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
         className={`${styles.drSidebar}${mobileOpen ? ` ${styles.drSidebarMobileOpen}` : ''}`}
         data-dr-sidebar
       >
+        <a href="/dataroom" className={styles.drSidebarHead} onClick={close}>
+          <span className={styles.drSidebarHeadTitle}>Data Room</span>
+          <span className={styles.drSidebarHeadSub}>Yali Investors&rsquo; documents</span>
+        </a>
         <div className={styles.drSidebarNav}>
 
           <div className={styles.drSidebarNavItems}>
@@ -72,13 +76,9 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                 Fund I
               </a>
               <div className={styles.drSidebarSubmenu}>
-                {fundContent?.fundISlideDeckUrl && (
-                  <a
-                    href={fundContent.fundISlideDeckUrl}
-                    className={styles.drSidebarSubItem}
-                    onClick={(e) => { openPdf(e, fundContent.fundISlideDeckUrl, 'Fund I presentation'); close(); }}
-                  >
-                    Fund I presentation
+                {latestLPReport?.pdfUrl && (
+                  <a href="/dataroom/fund-i" className={styles.drSidebarSubItem} onClick={close}>
+                    Fund I report, latest quarter
                   </a>
                 )}
                 {latestLPReport?.pdfUrl && (
@@ -93,7 +93,7 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                       close();
                     }}
                   >
-                    Latest quarterly report
+                    Fund I report (PDF)
                   </a>
                 )}
               </div>
@@ -102,7 +102,7 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
             {fundContent?.fundIIThesisPresentationUrl && (
               <div className={styles.drSidebarItem}>
                 <a
-                  href="/dataroom#fund-ii"
+                  href="/dataroom/fund-ii"
                   className={`${styles.drSidebarLink}${isActive('fund-ii') ? ` ${styles.drSidebarLinkActive}` : ''}`}
                   onClick={close}
                 >
@@ -110,11 +110,18 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                 </a>
                 <div className={styles.drSidebarSubmenu}>
                   <a
+                    href="/dataroom/fund-ii"
+                    className={styles.drSidebarSubItem}
+                    onClick={close}
+                  >
+                    View presentation
+                  </a>
+                  <a
                     href={fundContent.fundIIThesisPresentationUrl}
                     className={styles.drSidebarSubItem}
-                    onClick={(e) => { openPdf(e, fundContent.fundIIThesisPresentationUrl, 'Thesis presentation'); close(); }}
+                    onClick={(e) => { openPdf(e, fundContent.fundIIThesisPresentationUrl, 'Fund II presentation'); close(); }}
                   >
-                    Thesis presentation
+                    Presentation (PDF)
                   </a>
                 </div>
               </div>

@@ -1,0 +1,140 @@
+/* Native Fund II deck page. Portal look: white boxes, 1px #363636 borders, crimson accent, square corners. */
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 0 64px; color: #363636; }
+
+.hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; }
+.heroTitle { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; }
+.heroSub { margin: 6px 0 0; font-size: 13px; color: #6b6b6b; }
+
+.download { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: #830d35; color: #fff; border: 1px solid #830d35; font: inherit; font-size: 13px; cursor: pointer; border-radius: 0; }
+.download:hover { background: #6a0a2b; }
+.pdfIcon { width: 16px; height: 16px; flex: none; }
+
+.nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 0; flex-wrap: wrap; background: #fff; border: 1px solid #363636; margin-bottom: 24px; }
+.navLink { padding: 10px 16px; font-size: 13px; color: #363636; text-decoration: none; border-right: 1px solid #d9d9d9; }
+.navLink:hover { background: #f8f8f8; color: #830d35; }
+
+.section { background: #fff; border: 1px solid #363636; margin-bottom: 24px; scroll-margin-top: 64px; }
+.sectionTitle { margin: 0; padding: 14px var(--box-pad, 24px); font-size: 16px; font-weight: 600; border-bottom: 1px solid #363636; }
+.sectionBody { --bleed: 24px; padding: var(--bleed); display: flex; flex-direction: column; gap: 28px; }
+
+.group { display: flex; flex-direction: column; gap: 12px; }
+.groupTitle { margin: 0; font-size: 14px; font-weight: 600; color: #830d35; }
+
+.grid2, .grid3, .grid4 { display: grid; gap: 12px; }
+.grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.person { display: flex; gap: 12px; background: #f8f8f8; border: 1px solid #363636; padding: 12px; min-width: 0; }
+.personPhoto { width: 72px; height: 72px; object-fit: cover; flex: none; background: #e6e6e6; }
+.personBody { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.personName { margin: 0; font-size: 14px; font-weight: 600; }
+.badge { align-self: flex-start; font-size: 11px; padding: 2px 6px; border: 1px solid #363636; background: #fff; }
+.employers { margin: 0; padding: 0; list-style: none; font-size: 12px; color: #6b6b6b; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+
+.areaTile { background: #f8f8f8; border: 1px solid #363636; padding: 14px; font-size: 13px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 12px; padding: 5px 10px; border: 1px solid #363636; background: #f8f8f8; }
+
+.steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid #363636; }
+.step { display: flex; gap: 14px; padding: 12px 14px; border-bottom: 1px solid #d9d9d9; }
+.step:last-child { border-bottom: 0; }
+.stepFinal { background: #f8f8f8; }
+.stepNum { flex: none; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; background: #830d35; color: #fff; font-size: 12px; }
+.stepBody { min-width: 0; }
+.stepName { margin: 0; font-size: 14px; font-weight: 600; }
+.stepDesc, .stepNote, .stepExits { margin: 4px 0 0; font-size: 12px; color: #6b6b6b; line-height: 1.5; }
+
+.stat { display: flex; flex-direction: column; gap: 4px; background: #f8f8f8; border: 1px solid #363636; padding: 14px; min-width: 0; }
+.statValue { font-size: 20px; font-weight: 600; color: #830d35; }
+.statTitle { font-size: 13px; font-weight: 600; }
+.statLabel { font-size: 12px; color: #6b6b6b; line-height: 1.4; }
+.tag { align-self: flex-start; font-size: 11px; padding: 2px 6px; background: #ebde84; color: #363636; }
+.note { margin: 0; font-size: 12px; color: #6b6b6b; }
+
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table td, .table th { padding: 8px 10px; border-bottom: 1px solid #d9d9d9; text-align: left; vertical-align: middle; }
+.tableHead th { font-weight: 600; border-bottom: 1px solid #363636; white-space: nowrap; }
+.table tr:last-child td { border-bottom: 0; }
+.num { text-align: right !important; white-space: nowrap; }
+.company { display: inline-flex; align-items: center; gap: 10px; }
+
+.logoBox { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #fff; border: 1px solid #d9d9d9; flex: none; overflow: hidden; }
+.logoBoxLg { width: 100%; height: 64px; min-width: 40px; padding: 8px; }
+.company .logoBox { width: 32px; }
+.logoImg { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logoInitial { font-size: 13px; font-weight: 600; }
+.logoGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+
+.bars { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.bar { display: grid; grid-template-columns: 160px minmax(0, 1fr) 190px; gap: 12px; align-items: center; font-size: 12px; }
+.barLabel { font-weight: 600; }
+.barTrack { height: 12px; background: #ececec; }
+.barFill { display: block; height: 100%; }
+.barValue { color: #6b6b6b; text-align: right; }
+
+.flow { display: grid; grid-template-columns: 1fr 100px 1fr; gap: 0; align-items: start; }
+.flowCol { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; border: 1px dashed #363636; }
+.flowZone { font-size: 11px; color: #6b6b6b; }
+.flowBox { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #363636; }
+.flowGift { background: #fbf6cf; }
+.flowDomestic, .flowPlain { background: #f0f0f0; }
+.flowTitle { font-size: 13px; font-weight: 600; }
+.flowSub { font-size: 11px; color: #6b6b6b; }
+.flowArrow { align-self: center; width: 1px; height: 16px; background: #363636; }
+.flowMid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; }
+.flowLabel { font-size: 11px; color: #6b6b6b; text-align: center; }
+.flowLine { width: 100%; height: 1px; background: #363636; }
+
+.press { margin: 0; padding: 0; list-style: none; border: 1px solid #363636; }
+.pressRow { display: grid; grid-template-columns: 180px minmax(0, 1fr) 110px; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #d9d9d9; color: #363636; text-decoration: none; font-size: 13px; }
+.press li:last-child .pressRow { border-bottom: 0; }
+.pressRow:hover { background: #f8f8f8; }
+.pressPub { font-weight: 600; }
+.pressDate { color: #6b6b6b; text-align: right; }
+
+.tile { --bleed: 14px; background: #f8f8f8; border: 1px solid #363636; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tileHeader { display: flex; gap: 12px; align-items: center; }
+.tileHeader .logoBoxLg { width: 64px; flex: none; }
+.tileInfo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tileTitle { margin: 0; font-size: 15px; font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tileSub { font-size: 11px; color: #6b6b6b; text-transform: uppercase; }
+.tileText { margin: 0; font-size: 12px; line-height: 1.5; color: #363636; }
+.metrics { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.metric { background: #fff; border: 1px solid #d9d9d9; padding: 8px; }
+.metric dt { font-size: 10px; color: #6b6b6b; }
+.metric dd { margin: 2px 0 0; font-size: 13px; font-weight: 600; }
+.mail { color: #830d35; }
+
+.confidential { text-align: center; font-size: 11px; color: #6b6b6b; margin: 32px 0 0; }
+
+@media (max-width: 800px) {
+  .grid3, .grid4, .grid2 { grid-template-columns: 1fr; }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bar { grid-template-columns: 1fr; gap: 4px; }
+  .barValue { text-align: left; }
+  .flow { grid-template-columns: 1fr; }
+  .flowMid { min-height: 40px; }
+  .pressRow { grid-template-columns: 1fr; gap: 2px; }
+  .pressDate { text-align: left; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav { overflow-x: auto; flex-wrap: nowrap; }
+  .navLink { white-space: nowrap; }
+}
+
+/* Lines run edge to edge: tables bleed through the box padding so row dividers touch the box
+   frame on both sides, with a rule above and below. */
+.tableWrap, .group > .table, .tile > .table {
+  margin-left: calc(-1 * var(--bleed, 24px));
+  margin-right: calc(-1 * var(--bleed, 24px));
+  border-top: 1px solid #363636;
+  border-bottom: 1px solid #363636;
+}
+.tableWrap > .table { width: 100%; }
+.table td:first-child, .table th:first-child { padding-left: var(--bleed, 24px); }
+.table td:last-child, .table th:last-child { padding-right: var(--bleed, 24px); }
+.table tr:last-child td { border-bottom: 0; }
+.group > .table, .tile > .table { width: calc(100% + 2 * var(--bleed, 24px)); }
+/* A table that opens a section sits directly under the title rule: no strip, no doubled line. */
+.sectionBody > .tableWrap:first-child { margin-top: calc(-1 * var(--bleed, 24px)); border-top: 0; }

@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #830D35 0%, #5a0924 100%);
+  background: linear-gradient(135deg, #830d35 0%, #5a0924 100%);
   padding: 2rem;
 }
 
@@ -77,7 +77,7 @@
 
 .input:focus {
   outline: none;
-  border-color: #830D35;
+  border-color: #830d35;
 }
 
 .input::placeholder {
@@ -87,7 +87,7 @@
 .submitButton {
   width: 100%;
   padding: 0.875rem;
-  background: #830D35;
+  background: #830d35;
   color: #ffffff;
   border: none;
   font-size: 1rem;
@@ -123,7 +123,7 @@
 .linkButton {
   background: none;
   border: none;
-  color: #830D35;
+  color: #830d35;
   font-size: 0.875rem;
   font-family: var(--font-inter);
   cursor: pointer;
@@ -163,4 +163,15 @@
   .title {
     font-size: 1.5rem;
   }
+}
+
+/* Match the partner portal sign-in typography (data room forces a mono face globally) */
+:global([data-dataroom]) .container h1,
+:global([data-dataroom]) .container p,
+:global([data-dataroom]) .container input,
+:global([data-dataroom]) .container button,
+:global([data-dataroom]) .container span,
+:global([data-dataroom]) .container div,
+:global([data-dataroom]) .container a {
+  font-family: var(--font-inter) !important;
 }

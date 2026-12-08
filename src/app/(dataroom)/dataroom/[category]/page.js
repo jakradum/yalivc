@@ -1,20 +1,19 @@
+import Breadcrumb from '../Breadcrumb';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { verifySession } from '@/lib/session';
+import { hasDataroomAccess } from '@/lib/dataroom-access';
 import { getDataRoomTeamMembers } from '@/lib/sanity-queries';
 import { withTeamEmails } from '@/lib/team-emails';
-import { isYaliStaff } from '@/lib/internal-user';
 import {
   getDataRoomDocuments,
   getDataRoomTrackRecords,
   getDataRoomFundPerformance,
   getDataRoomAllFundSettings,
   getDataRoomPortfolioCompanies,
-  getPortalUserByEmail,
   getDataroomFundContent,
   getLatestLPReportForDataRoom,
-  getDataroomDomainPrivilege,
 } from '@/lib/lp-data';
 import DataroomTopbar from '../DataroomTopbar';
 import DrSidebar from '../DrSidebar';
@@ -105,16 +104,8 @@ export default async function CategoryPage({ params }) {
   if (session && email === null) redirect('/dataroom/sign-in');
   // No session → sign in
   if (!email) redirect('/dataroom/sign-in');
-  // Authorise: trusted domain, active domain privilege, or individual user access
-  const isTrustedDomain = isYaliStaff(email);
-  if (!isTrustedDomain) {
-    const domain = email.split('@')[1];
-    const [domainPriv, user] = await Promise.all([
-      getDataroomDomainPrivilege(domain),
-      getPortalUserByEmail(email),
-    ]);
-    if (!domainPriv && !user?.investorDataRoomAccess) redirect('/dataroom/sign-in');
-  }
+  // Authorise: data room access only (separate from LP portal access)
+  if (!(await hasDataroomAccess(email))) redirect('/dataroom/sign-in');
 
   const [fundContent, latestLPReport] = await Promise.all([
     getDataroomFundContent(),
@@ -146,11 +137,7 @@ export default async function CategoryPage({ params }) {
         <div className={styles.drLayout}>
           {sidebar}
           <div className={styles.drInnerMain}>
-            <div className={styles.breadcrumb}>
-              <Link href="/dataroom" className={styles.breadcrumbBack}>Data Room</Link>
-              <span className={styles.breadcrumbSep}>/</span>
-              <span className={styles.breadcrumbCurrent}>Fund Performance</span>
-            </div>
+            <Breadcrumb trail={[['Fund Performance']]} />
             <div className={styles.innerHero}>
               <div>
                 <div className={styles.innerTitle}>Fund Performance</div>
@@ -219,11 +206,6 @@ export default async function CategoryPage({ params }) {
   // ── Portfolio ───────────────────────────────────────────────────────────────
   if (slug === 'portfolio') {
     // email is already verified at the top of this function
-    const user = email ? await getPortalUserByEmail(email) : null;
-
-    if (!user?.investorDataRoomAccess) {
-      redirect('/dataroom/sign-in');
-    }
 
     const companies = await getDataRoomPortfolioCompanies();
     const all = companies || [];
@@ -234,11 +216,7 @@ export default async function CategoryPage({ params }) {
         <div className={styles.drLayout}>
           {sidebar}
           <div className={styles.drInnerMain}>
-            <div className={styles.breadcrumb}>
-              <Link href="/dataroom" className={styles.breadcrumbBack}>Categories</Link>
-              <span className={styles.breadcrumbSep}>/</span>
-              <span className={styles.breadcrumbCurrent}>Portfolio</span>
-            </div>
+            <Breadcrumb trail={[['Portfolio']]} />
             <div className={styles.innerHero}>
               <div>
                 <div className={styles.innerTitle}>Portfolio</div>
@@ -324,11 +302,7 @@ export default async function CategoryPage({ params }) {
         <div className={styles.drLayout}>
           {sidebar}
           <div className={styles.drInnerMain}>
-            <div className={styles.breadcrumb}>
-              <Link href="/dataroom" className={styles.breadcrumbBack}>Data Room</Link>
-              <span className={styles.breadcrumbSep}>/</span>
-              <span className={styles.breadcrumbCurrent}>{categoryTitle}</span>
-            </div>
+            <Breadcrumb trail={[[categoryTitle]]} />
             <div className={styles.innerHero}>
               <div>
                 <div className={styles.innerTitle}>{categoryTitle}</div>
@@ -356,11 +330,7 @@ export default async function CategoryPage({ params }) {
         <div className={styles.drLayout}>
           {sidebar}
           <div className={styles.drInnerMain}>
-            <div className={styles.breadcrumb}>
-              <Link href="/dataroom" className={styles.breadcrumbBack}>Data Room</Link>
-              <span className={styles.breadcrumbSep}>/</span>
-              <span className={styles.breadcrumbCurrent}>{categoryTitle}</span>
-            </div>
+            <Breadcrumb trail={[[categoryTitle]]} />
             <div className={styles.innerHero}>
               <div>
                 <div className={styles.innerTitle}>{categoryTitle}</div>
@@ -389,11 +359,7 @@ export default async function CategoryPage({ params }) {
       <div className={styles.drLayout}>
         {sidebar}
         <div className={styles.drInnerMain}>
-          <div className={styles.breadcrumb}>
-            <Link href="/dataroom" className={styles.breadcrumbBack}>Data Room</Link>
-            <span className={styles.breadcrumbSep}>/</span>
-            <span className={styles.breadcrumbCurrent}>{categoryTitle}</span>
-          </div>
+          <Breadcrumb trail={[[categoryTitle]]} />
           <div className={styles.innerHero}>
             <div>
               <div className={styles.innerTitle}>{categoryTitle}</div>

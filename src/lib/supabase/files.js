@@ -150,17 +150,10 @@ export async function getPortalUserFlags(email) {
   return u ? { isGiftCityLP: u.isGiftCityLP === true, investorDataRoomAccess: u.investorDataRoomAccess === true } : null;
 }
 
-/** Data room authorisation, as the data room pages do it (same data layer lookups). */
-export async function hasDataroomAccess(email) {
-  if (!email) return false;
-  if (isStaffEmail(email)) return true;
-  const domain = email.split('@')[1];
-  const [priv, user] = await Promise.all([
-    domain ? getDataroomDomainPrivilege(domain) : null,
-    getPortalUserFlags(email),
-  ]);
-  return !!priv || !!user?.investorDataRoomAccess;
-}
+/** Data room authorisation: the shared rule, same as the pages and sign-in. */
+export { hasDataroomAccess } from '@/lib/dataroom-access';
+import { hasDataroomAccess } from '@/lib/dataroom-access';
+import { hasPortalAccess } from '@/lib/portal-access';
 
 // ── Signed URLs ──────────────────────────────────────────────────────────────
 
@@ -248,6 +241,7 @@ export async function handleFileRequest(request, assetId, scope) {
 
   try {
     if (scope === 'dataroom' && !(await hasDataroomAccess(email))) return signInRedirect(request, scope);
+    if (scope === 'portal' && !(await hasPortalAccess(email))) return signInRedirect(request, scope);
     if (!isAssetId(assetId)) return notFound();
 
     const types = scope === 'portal' ? ['lpQuarterlyReport'] : ['lpQuarterlyReport', 'dataRoomDocument', 'dataroomFundContent'];

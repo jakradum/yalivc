@@ -9,6 +9,7 @@ import {
   getPortalUserByEmail,
 } from '@/lib/lp-data';
 import { getTeamMembers, getNewsByDateRange, getSocialUpdatesByDateRange } from '@/lib/sanity-queries';
+import { hasPortalAccess } from '@/lib/portal-access';
 import { isYaliStaff } from '@/lib/internal-user';
 import { buildReportData, getQuarterStartDate, getQuarterEndDate } from '@/lib/quarterly-utils';
 import { verifySession } from '@/lib/session';
@@ -27,6 +28,8 @@ export default async function PartnersPortal({ searchParams }) {
   const userEmail = cookieValue ? verifySession(cookieValue, 'portal') : null;
   // Cookie present but signature invalid → redirect to sign-in
   if (cookieValue && userEmail === null) redirect('/partners/sign-in');
+  // LP portal access only (a data room permission does not open the portal); re-checked on every load
+  if (!userEmail || !(await hasPortalAccess(userEmail))) redirect('/partners/sign-in');
   const hasInternalAccess = isYaliStaff(userEmail);
 
   // Fetch all raw data in parallel (including user info for GIFT City status)

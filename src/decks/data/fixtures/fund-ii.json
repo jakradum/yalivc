@@ -10,110 +10,343 @@
     "title": "Contents",
     "subtitle": "Yali Capital Fund II\nInvestor Presentation",
     "sections": [
-      { "name": "The Yali Team" },
-      { "name": "Our Thesis" },
-      { "name": "Our Process" },
-      { "name": "Fund I Performance" },
-      { "name": "Fund II · Structure & Terms" },
-      { "name": "Media & Recognition" }
+      {
+        "name": "The Yali Team"
+      },
+      {
+        "name": "Our Thesis"
+      },
+      {
+        "name": "Our Process"
+      },
+      {
+        "name": "Fund I Performance"
+      },
+      {
+        "name": "Fund II · Structure & Terms"
+      },
+      {
+        "name": "Media & Recognition"
+      }
     ]
   },
   "teamOverview": {
     "label": "The Yali Team",
     "people": [
-      { "name": "Ganapathy Subramaniam", "experienceBadge": "35 yrs in deep tech & investing", "badgeTone": "crimson" },
-      { "name": "Mathew Cyriac", "experienceBadge": "30 years in finance & investing", "badgeTone": "white" },
-      { "name": "Lip-Bu Tan", "experienceBadge": "40+ years in deep tech & investing", "badgeTone": "crimson" },
-      { "name": "Karthik Madathil", "experienceBadge": "30 years in deep tech", "badgeTone": "white" },
-      { "name": "Sunil S. Patil", "experienceBadge": "25+ years in finance & operations", "badgeTone": "white" },
-      { "name": "Sandipan Mondal", "experienceBadge": "20+ years in tech & entrepreneurship", "badgeTone": "crimson" },
-      { "name": "Kaushik Ram Ganapathy", "experienceBadge": "PhD in computational biology", "badgeTone": "white" },
-      { "name": "Pranav Karnad", "experienceBadge": "15 years in marketing", "badgeTone": "crimson" }
+      {
+        "name": "Ganapathy Subramaniam",
+        "experienceBadge": "35 yrs in deep tech & investing",
+        "badgeTone": "crimson"
+      },
+      {
+        "name": "Mathew Cyriac",
+        "experienceBadge": "30 years in finance & investing",
+        "badgeTone": "white"
+      },
+      {
+        "name": "Lip-Bu Tan",
+        "experienceBadge": "40+ years in deep tech & investing",
+        "badgeTone": "crimson"
+      },
+      {
+        "name": "Karthik Madathil",
+        "experienceBadge": "30 years in deep tech",
+        "badgeTone": "white"
+      },
+      {
+        "name": "Sunil S. Patil",
+        "experienceBadge": "25+ years in finance & operations",
+        "badgeTone": "white"
+      },
+      {
+        "name": "Sandipan Mondal",
+        "experienceBadge": "20+ years in tech & entrepreneurship",
+        "badgeTone": "crimson"
+      },
+      {
+        "name": "Kaushik Ram Ganapathy",
+        "experienceBadge": "PhD in computational biology",
+        "badgeTone": "white"
+      },
+      {
+        "name": "Pranav Karnad",
+        "experienceBadge": "15 years in marketing",
+        "badgeTone": "crimson"
+      }
     ]
   },
   "gpsAdvisor": {
     "people": [
-      { "name": "Gani", "employers": ["Celesta Capital", "Cirel Systems", "Cosmic Circuits", "Texas Instruments, India"], "patNum": 1 },
-      { "name": "Mathew", "employers": ["Florintree Advisors", "Blackstone India PE", "iGate", "Bank of America"], "patNum": 2 },
-      { "name": "Lip-Bu", "employers": ["Intel", "SambaNova Systems, Artera AI & Credo", "Cadence Design Systems", "Walden International"], "patNum": 3 }
+      {
+        "name": "Gani",
+        "employers": [
+          "Celesta Capital",
+          "Cirel Systems",
+          "Cosmic Circuits",
+          "Texas Instruments, India"
+        ],
+        "patNum": 1
+      },
+      {
+        "name": "Mathew",
+        "employers": [
+          "Florintree Advisors",
+          "Blackstone India PE",
+          "iGate",
+          "Bank of America"
+        ],
+        "patNum": 2
+      },
+      {
+        "name": "Lip-Bu",
+        "employers": [
+          "Intel",
+          "SambaNova Systems, Artera AI & Credo",
+          "Cadence Design Systems",
+          "Walden International"
+        ],
+        "patNum": 3
+      }
     ]
   },
   "investmentsTeam": {
     "people": [
-      { "name": "Karthik", "employers": ["Atonarp", "Tenpoint Academy", "Cypress Semiconductor", "Texas Instruments"], "patNum": 4 },
-      { "name": "Sandipan", "employers": ["Plato Project", "Samsung Research", "Zapr Media Labs", "Nestle"], "patNum": 5 },
-      { "name": "Kaushik", "employers": ["Scripps Research", "UC San Diego"], "patNum": 6 }
+      {
+        "name": "Karthik",
+        "employers": [
+          "Atonarp",
+          "Tenpoint Academy",
+          "Cypress Semiconductor",
+          "Texas Instruments"
+        ],
+        "patNum": 4
+      },
+      {
+        "name": "Sandipan",
+        "employers": [
+          "Plato Project",
+          "Samsung Research",
+          "Zapr Media Labs",
+          "Nestle"
+        ],
+        "patNum": 5
+      },
+      {
+        "name": "Kaushik",
+        "employers": [
+          "Scripps Research",
+          "UC San Diego"
+        ],
+        "patNum": 6
+      }
     ]
   },
   "operationsTeam": {
     "people": [
-      { "name": "Sunil", "employers": ["Micron", "Cirel Systems", "Cosmic Circuits", "LG Soft"], "patNum": 7 },
-      { "name": "Pranav", "employers": ["Volvo Group", "Epifi Technologies", "Dentsu Creative", "Ogilvy & Mather"], "patNum": 1 }
+      {
+        "name": "Sunil",
+        "employers": [
+          "Micron",
+          "Cirel Systems",
+          "Cosmic Circuits",
+          "LG Soft"
+        ],
+        "patNum": 7
+      },
+      {
+        "name": "Pranav",
+        "employers": [
+          "Volvo Group",
+          "Epifi Technologies",
+          "Dentsu Creative",
+          "Ogilvy & Mather"
+        ],
+        "patNum": 1
+      }
     ],
     "maxWidth": 660
   },
   "thesis": {
     "heading": "Our Investment Areas · Fund II Thesis",
     "core": [
-      { "label": "Life Sciences" }, { "label": "Smart Manufacturing" }, { "label": "Fabless Semiconductor" },
-      { "label": "Artificial Intelligence" }, { "label": "Robotics" }, { "label": "Aerospace & Surveillance" }
+      {
+        "label": "Life Sciences"
+      },
+      {
+        "label": "Smart Manufacturing"
+      },
+      {
+        "label": "Fabless Semiconductor"
+      },
+      {
+        "label": "Artificial Intelligence"
+      },
+      {
+        "label": "Robotics"
+      },
+      {
+        "label": "Aerospace & Surveillance"
+      }
     ],
     "adjacent": [
-      { "label": "Space Tech" }, { "label": "Quantum" }, { "label": "Energy" }, { "label": "Advanced Materials" }
+      {
+        "label": "Space Tech"
+      },
+      {
+        "label": "Quantum"
+      },
+      {
+        "label": "Energy"
+      },
+      {
+        "label": "Advanced Materials"
+      }
     ]
   },
   "dealflow": {
     "heading": "Our Process · Inbound Dealflow",
     "stages": [
-      { "name": "AI\nInbox", "description": "pitch@yali.vc" },
-      { "name": "Team\nVet", "description": "pickup or ignore", "exits": ["Ignore"] },
-      { "name": "Initial\nMeeting", "description": "assess thesis fit", "exits": ["Pass"] },
-      { "name": "Internal\nReview", "description": "wider team discusses", "note": "invite to pitch; sometimes to learn a sector" },
-      { "name": "Pitch", "description": "founder presents",
+      {
+        "name": "AI\nInbox",
+        "description": "pitch@yali.vc"
+      },
+      {
+        "name": "Team\nVet",
+        "description": "pickup or ignore",
         "exits": [
-          { "label": "Watch", "note": "timing / maturity / consensus" },
+          "Ignore"
+        ]
+      },
+      {
+        "name": "Initial\nMeeting",
+        "description": "assess thesis fit",
+        "exits": [
           "Pass"
-        ] },
-      { "name": "Follow-on\nMeeting", "description": "further diligence", "exits": ["Watch", "Park", "Pass"] },
-      { "name": "Portfolio", "description": "investment made", "isFinal": true }
+        ]
+      },
+      {
+        "name": "Internal\nReview",
+        "description": "wider team discusses",
+        "note": "invite to pitch; sometimes to learn a sector"
+      },
+      {
+        "name": "Pitch",
+        "description": "founder presents",
+        "exits": [
+          {
+            "label": "Watch",
+            "note": "timing / maturity / consensus"
+          },
+          "Pass"
+        ]
+      },
+      {
+        "name": "Follow-on\nMeeting",
+        "description": "further diligence",
+        "exits": [
+          "Watch",
+          "Park",
+          "Pass"
+        ]
+      },
+      {
+        "name": "Portfolio",
+        "description": "investment made",
+        "isFinal": true
+      }
     ]
   },
   "portfolioSupport": {
     "heading": "Our Process · Portfolio Support",
     "cadences": [
-      { "frequency": "Weekly", "description": "With very early stage companies", "interval": 1 },
-      { "frequency": "Fortnightly", "description": "With early stage companies", "interval": 2 },
-      { "frequency": "Monthly", "description": "Companies with follow-on rounds", "interval": 4 },
-      { "frequency": "Quarterly", "description": "Board meets with all portfolio companies", "interval": 12 }
+      {
+        "frequency": "Weekly",
+        "description": "With very early stage companies",
+        "interval": 1
+      },
+      {
+        "frequency": "Fortnightly",
+        "description": "With early stage companies",
+        "interval": 2
+      },
+      {
+        "frequency": "Monthly",
+        "description": "Companies with follow-on rounds",
+        "interval": 4
+      },
+      {
+        "frequency": "Quarterly",
+        "description": "Board meets with all portfolio companies",
+        "interval": 12
+      }
     ],
     "note": "Yali actively takes a board position in every portfolio company."
   },
   "cxoMap": {
     "heading": "Our LP network · Top global CXOs",
     "countries": [
-      { "code": "IND", "flag": "🇮🇳", "name": "India", "region": "South Asia" },
-      { "code": "USA", "flag": "🇺🇸", "name": "USA", "region": "North America" },
-      { "code": "TWN", "flag": "🇹🇼", "name": "Taiwan", "region": "East Asia" },
-      { "code": "KOR", "flag": "🇰🇷", "name": "South Korea", "region": "East Asia" },
-      { "code": "SGP", "flag": "🇸🇬", "name": "Singapore", "region": "Southeast Asia" }
+      {
+        "code": "IND",
+        "flag": "🇮🇳",
+        "name": "India",
+        "region": "South Asia"
+      },
+      {
+        "code": "USA",
+        "flag": "🇺🇸",
+        "name": "USA",
+        "region": "North America"
+      },
+      {
+        "code": "JPN",
+        "flag": "🇯🇵",
+        "name": "Japan",
+        "region": "East Asia"
+      },
+      {
+        "code": "TWN",
+        "flag": "🇹🇼",
+        "name": "Taiwan",
+        "region": "East Asia"
+      },
+      {
+        "code": "KOR",
+        "flag": "🇰🇷",
+        "name": "South Korea",
+        "region": "East Asia"
+      },
+      {
+        "code": "SGP",
+        "flag": "🇸🇬",
+        "name": "Singapore",
+        "region": "Southeast Asia"
+      }
     ],
-    "footnote": "Our LPs feature CXOs from India, USA, Taiwan, South Korea and Singapore."
+    "footnote": "Our LPs feature CXOs from India, USA, Japan, Taiwan, South Korea and Singapore."
   },
   "governance": {
     "title": "Proposed structure for Fund II"
   },
   "fundIIKeyTerms": {
     "heading": "Fund II · Key Terms",
-    "fundSizeLabel": "₹1,800 Crore (~$200M)",
-    "greenshoeLabel": "Greenshoe ₹300 Crore",
-    "fundTerm": "10 + 1 + 1",
+    "fundSizeLabel": "₹2,100 Crore (~$233M)",
+    "greenshoeLabel": "Greenshoe ₹900 Crore",
+    "fundTerm": "12 + 1 + 1",
     "investmentPeriodYears": 4
   },
   "fundIIDeployment": {
     "heading": "Fund II · Deployment Strategy",
     "allocation": [
-      { "stage": "Seed", "percent": 10, "note": "Initial stage" },
-      { "stage": "Stage Agnostic", "percent": 90, "note": "All stages" }
+      {
+        "stage": "Seed",
+        "percent": 10,
+        "note": "Initial stage"
+      },
+      {
+        "stage": "Stage Agnostic",
+        "percent": 90,
+        "note": "All stages"
+      }
     ]
   },
   "fundIPortfolio": {
@@ -413,7 +646,8 @@
     "tonbo-imaging-india-limited": "AI-powered electro-optical and infrared sensor systems for defence and ISR. Export-qualified product line deployed with the Indian Army and global OEM customers. Active Series D follow-on in process; expanding IP base into high-power microwave directed energy applications.",
     "pointai": "GenAI-powered spatial commerce platform enabling customers to visualise and interact with physical products in 3D before purchase. Integrates with existing e-commerce product catalogues; deployment active with consumer electronics and furniture retailers. Reduces returns rate and increases conversion on high-consideration purchases.",
     "latentforce": "Enterprise code modernisation using AI and automation. Platform analyses legacy codebases (COBOL, Fortran, Java EE) and generates modernised equivalents with automated test coverage and regression validation. Series A fundraise in progress. Target customers: large financial institutions and public-sector IT departments.",
-    "deeplase": "IIT-Delhi spin-out with proprietary fiber laser and photonics IP developed over eight years. Applications span directed energy weapons, industrial precision cutting, and free-space optical (FSO) secure communications. iDEX-funded prototype delivered to DRDO; strategic interest from Indian defence primes and allied government labs."
+    "deeplase": "IIT-Delhi spin-out with proprietary fiber laser and photonics IP developed over eight years. Applications span directed energy weapons, industrial precision cutting, and free-space optical (FSO) secure communications. iDEX-funded prototype delivered to DRDO; strategic interest from Indian defence primes and allied government labs.",
+    "micropack": "Professional-grade PCB manufacturer. Yali invested ₹90 Cr for an 8.16% stake, priced off a floor enterprise value of ₹1,164 Cr. The stake adjusts with FY28 EBITDA as founder CCPS convert: 8.16% at or below ₹139.68 Cr, about 6.94% at the ₹1,358 Cr EV midpoint, and 6.04% at ₹158.92 Cr or above (the ₹1,552 Cr EV ceiling). Invested capital is unchanged throughout."
   },
   "media": {
     "heading": "Media & Recognition",
@@ -494,7 +728,13 @@
       }
     ]
   },
-  "closing": { "contacts": ["gani@yali.vc", "sunil@yali.vc"], "website": "yali.vc" },
+  "closing": {
+    "contacts": [
+      "gani@yali.vc",
+      "sunil@yali.vc"
+    ],
+    "website": "yali.vc"
+  },
   "fundIStats": {
     "heading": "Fund I · As of June 2026",
     "unit": "Amount in ₹ crores",
@@ -647,9 +887,9 @@
     "heading": "Fund I · Near-term Deployment",
     "items": [
       {
-        "label": "Smart Manufacturing · 2 companies",
-        "amount": 200,
-        "description": "Preparing to invest in 2 smart manufacturing companies in the current deployment cycle.",
+        "label": "Smart Manufacturing · 1 company",
+        "amount": 20,
+        "description": "Preparing to invest in 1 smart manufacturing company in the current deployment cycle.",
         "accent": "crimson"
       },
       {
@@ -665,5 +905,68 @@
     "eyebrow": "Fund II",
     "title": "Fund\nStructure",
     "note": "Key terms, deployment strategy and governance."
+  },
+  "fundIFunnel": {
+    "source": "Fund II deck v3.4",
+    "inbound": "1,000+",
+    "evaluated": 336,
+    "notPursued": 664,
+    "watchPark": 190,
+    "diligence": 18,
+    "pass": 155,
+    "portfolio": 7
+  },
+  "fundIPostExits": {
+    "source": "Fund II deck v3.4",
+    "fundSizeAtFinalClose": "879.44",
+    "asOf": {
+      "fmv": "856.31",
+      "realised": "0.00",
+      "active": 9,
+      "exited": 0,
+      "returned": "1.17",
+      "moic": "2.34x",
+      "tvpi": "2.00x",
+      "dpi": "0.00x",
+      "rvpi": "1.99x"
+    },
+    "postExits": {
+      "fmv": "342.15",
+      "realised": "514.16",
+      "active": 7,
+      "exited": 2,
+      "returned": "514.52",
+      "moic": "2.34x",
+      "tvpi": "2.00x",
+      "dpi": "1.14x",
+      "rvpi": "0.86x"
+    }
+  },
+  "fundIExits": {
+    "source": "Fund II deck v3.4",
+    "items": [
+      {
+        "company": "C2i Semiconductors",
+        "note": "Acquired by Infineon Technologies, August 2026",
+        "invested": "33.57",
+        "exitValue": "257.54",
+        "moic": "7.67x"
+      },
+      {
+        "company": "Tonbo Imaging",
+        "note": "Listed on the NSE, 23 October 2026",
+        "invested": "60.00",
+        "exitValue": "256.61",
+        "moic": "4.28x"
+      }
+    ],
+    "total": {
+      "invested": "93.57",
+      "exitValue": "514.16",
+      "moic": "5.49x"
+    }
+  },
+  "appendixOwnershipAtExit": {
+    "c2i": 27.71
   }
 }

@@ -49,7 +49,7 @@ function exitedTag(company) {
   return company?.isExited === true ? '<span class="exited-tag">Exited</span>' : '';
 }
 
-function fmt(val, decimals = 2) {
+export function fmt(val, decimals = 2) {
   if (val === undefined || val === null) return '—';
   return Number(val).toLocaleString('en-IN', {
     minimumFractionDigits: decimals,
@@ -57,17 +57,17 @@ function fmt(val, decimals = 2) {
   });
 }
 
-function fmtCr(val) {
+export function fmtCr(val) {
   if (val === undefined || val === null) return '—';
   return `₹${fmt(val)} Cr`;
 }
 
-function fmtPct(val) {
+export function fmtPct(val) {
   if (val === undefined || val === null) return '—';
   return `${fmt(val, 2)}%`;
 }
 
-function fmtDate(dateStr) {
+export function fmtDate(dateStr) {
   if (!dateStr) return '—';
   const d = new Date(dateStr);
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -76,7 +76,7 @@ function fmtDate(dateStr) {
   return `${d.getDate()} ${months[d.getMonth()]} ${yr}`;
 }
 
-function fmtMonthYear(dateStr) {
+export function fmtMonthYear(dateStr) {
   if (!dateStr) return '';
   const d = new Date(dateStr);
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -88,7 +88,7 @@ function fmtMonthYear(dateStr) {
 // Month + year, no apostrophe (e.g. "Aug 24") — used for investment dates where the
 // exact day is misleading (rounds often close in tranches). Do not use for round
 // labels — those use fmtMonthYear() above.
-function fmtDateMonthYear(dateStr) {
+export function fmtDateMonthYear(dateStr) {
   if (!dateStr) return '—';
   const d = new Date(dateStr);
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -98,11 +98,11 @@ function fmtDateMonthYear(dateStr) {
 }
 
 // e.g. Q3 + FY26 → "Q3 FY26"
-function quarterFYLabel(quarter, fiscalYear) {
+export function quarterFYLabel(quarter, fiscalYear) {
   return `${quarter} ${fiscalYear || 'FY26'}`;
 }
 
-function roundNameToLabel(roundName) {
+export function roundNameToLabel(roundName) {
   if (!roundName) return '—';
   return roundName
     .split('-')
@@ -170,13 +170,13 @@ function renderTableFootnotes(footnotes, tableType) {
     .join('');
 }
 
-function getTotalInvestment(company) {
+export function getTotalInvestment(company) {
   return (company?.investmentRounds || []).reduce((s, r) => s + (r.yaliInvestment || 0), 0);
 }
 
 const SUPPLEMENTARY_ROUND_TYPES = new Set(['bridge', 'ccd-conversion', 'follow-on']);
 
-function getLatestRoundLabel(company) {
+export function getLatestRoundLabel(company) {
   const rounds = (company?.investmentRounds || []).filter(r => r.roundName);
   if (!rounds.length) return '—';
   // Prefer the last primary round (not a bridge/follow-on/conversion);
@@ -186,13 +186,13 @@ function getLatestRoundLabel(company) {
   return latest?.roundLabel || roundNameToLabel(latest?.roundName) || '—';
 }
 
-function getLatestOwnership(company) {
+export function getLatestOwnership(company) {
   const rounds = [...(company?.investmentRounds || [])].filter(r => r.yaliOwnership != null);
   if (!rounds.length) return null;
   return rounds[rounds.length - 1].yaliOwnership;
 }
 
-function getInitialInvestmentDate(company) {
+export function getInitialInvestmentDate(company) {
   const rounds = company?.investmentRounds || [];
   if (!rounds.length) return null;
   const initial = rounds.find(r => r.isInitialRound) || rounds[0];

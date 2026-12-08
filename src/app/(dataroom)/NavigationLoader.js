@@ -31,9 +31,17 @@ export default function DataroomNavigationLoader() {
       const isExternal = link.target === '_blank' || link.rel?.includes('noopener');
       if (isExternal || href.startsWith('mailto:') || href.startsWith('#')) return;
 
+      // File links (PDFs, downloads) never change the route, so the loader would never hide.
+      if (href.includes('/dataroom/file/')) return;
+
       if (href.startsWith('/') || href.startsWith(window.location.origin)) {
-        shownAtRef.current = Date.now();
-        setVisible(true);
+        // Wait for the link's own handlers: one that cancels navigation (e.g. opening the PDF drawer)
+        // means no route change is coming.
+        setTimeout(() => {
+          if (e.defaultPrevented) return;
+          shownAtRef.current = Date.now();
+          setVisible(true);
+        }, 0);
       }
     };
 

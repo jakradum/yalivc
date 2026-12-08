@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { getLPInvestmentByCompanySlug, getAllLPInvestmentSlugs, getLatestLPQuarterlyReport, getLPQuarterlyReportBySlug, getAvailableLPQuarters } from '@/lib/lp-data';
+import { hasPortalAccess } from '@/lib/portal-access';
 import { isYaliStaff } from '@/lib/internal-user';
 import { getPortfolioCompaniesForQuarter, filterInvestmentRounds, getQuarterEndDate, getNextQuarterEndDate, getEarliestInvestmentDate, isExitLabelledAsOf } from '@/lib/quarterly-utils';
 import { verifySession } from '@/lib/session';
@@ -37,6 +38,8 @@ export default async function CompanyPage({ params, searchParams }) {
   const userEmail = cookieValue ? verifySession(cookieValue, 'portal') : null;
   // Cookie present but signature invalid → redirect to sign-in
   if (cookieValue && userEmail === null) redirect('/partners/sign-in');
+  // LP portal access only (a data room permission does not open the portal); re-checked on every load
+  if (!userEmail || !(await hasPortalAccess(userEmail))) redirect('/partners/sign-in');
   const hasInternalAccess = isYaliStaff(userEmail);
 
   const [company, latestReport, allSlugs, availableQuarters] = await Promise.all([

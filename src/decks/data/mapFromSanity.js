@@ -61,7 +61,7 @@ function appendixCard(c) {
     f.fmv != null ? { label: 'FMV', value: cr(f.fmv) } : null,
     f.moic != null ? { label: 'MOIC', value: `${f.moic.toFixed(2)}x` } : null,
     f.firstDate ? { label: 'First Investment', value: fmtDate(f.firstDate) } : null,
-    f.ownership != null ? { label: 'Ownership', value: `${Number(f.ownership.toFixed(2))}%` } : null, // as stored in Sanity (14.05, not a rounded 14.1)
+    (fundIIFixture.appendixOwnershipAtExit?.[c.slug] ?? f.ownership) != null ? { label: 'Ownership', value: `${Number((fundIIFixture.appendixOwnershipAtExit?.[c.slug] ?? f.ownership).toFixed(2))}%` } : null, // as stored in Sanity (14.05, not a rounded 14.1)
     f.stage ? { label: 'Stage', value: titleCase(f.stage) } : null,
   ].filter(Boolean);
   return {
@@ -130,7 +130,8 @@ export async function loadFundIIFromSanity() {
   // least one round), oldest investment first — the order the legacy deck
   // used. Not filtered on showOnMainWebsite: see fetchFundIPortfolio.
   const portfolio = allCompanies
-    .filter((c) => c.rounds?.length)
+    // A company whose round has no date yet (a deal not closed) is not a holding: leave it out.
+    .filter((c) => c.rounds?.length && factsFor(c).firstDate)
     .sort((a, b) => factsFor(a).firstDate.localeCompare(factsFor(b).firstDate));
 
   const fixtureEmployersByName = Object.fromEntries(

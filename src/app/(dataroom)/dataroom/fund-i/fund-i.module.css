@@ -1,0 +1,15 @@
+.p { margin: 0 0 10px; font-size: 13px; line-height: 1.6; }
+.h4 { margin: 0; font-size: 13px; font-weight: 600; color: #830d35; }
+.list { margin: 0 0 10px; padding-left: 20px; font-size: 13px; line-height: 1.6; }
+.footnotes p { margin: 4px 0 0; font-size: 11px; font-style: italic; color: #6b6b6b; }
+.sup { font-size: 9px; line-height: 0; vertical-align: super; }
+.plain { color: inherit; text-decoration: none; }
+.plain:hover { color: #830d35; }
+.companies { display: flex; flex-direction: column; gap: 24px; }
+.company { scroll-margin-top: 64px; gap: 18px; }
+.rowHead { font-weight: 600; font-size: 12px; background: #fff; }
+.qLabel { font-size: 11px; font-weight: 600; color: #830d35; }
+.prev { border: 1px solid #d9d9d9; background: #fff; padding: 10px 12px; font-size: 13px; }
+.prev summary { cursor: pointer; font-weight: 600; font-size: 12px; }
+.prevItem { margin-top: 12px; color: #6b6b6b; }
+.contacts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }

@@ -4,6 +4,7 @@ import './dataroom-globals.css';
 import Footer from '@/app/components/footer';
 import PdfViewer from './dataroom/PdfViewer';
 import DataroomNavigationLoader from './NavigationLoader';
+import WiderScreenNotice from './WiderScreenNotice';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -24,6 +25,7 @@ export default function DataroomLayout({ children }) {
         <Footer />
       </div>
       <PdfViewer />
+      <WiderScreenNotice />
       <Suspense>
         <DataroomNavigationLoader />
       </Suspense>

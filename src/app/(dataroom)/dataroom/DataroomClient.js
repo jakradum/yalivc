@@ -156,9 +156,9 @@ function PdfIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M3.5 3C3.5 2.17 4.17 1.5 5 1.5H10L14.5 6V15C14.5 15.83 13.83 16.5 13 16.5H5C4.17 16.5 3.5 15.83 3.5 15V3Z"
-        stroke="#830D35" strokeWidth="1.25" fill="none" strokeLinejoin="round"/>
-      <path d="M10 1.5V6H14.5" stroke="#830D35" strokeWidth="1.25" fill="none" strokeLinejoin="round"/>
-      <text x="9" y="12.5" textAnchor="middle" fontSize="4" fill="#830D35"
+        stroke="#830d35" strokeWidth="1.25" fill="none" strokeLinejoin="round"/>
+      <path d="M10 1.5V6H14.5" stroke="#830d35" strokeWidth="1.25" fill="none" strokeLinejoin="round"/>
+      <text x="9" y="12.5" textAnchor="middle" fontSize="4" fill="#830d35"
         fontFamily="var(--font-jetbrains-mono, monospace)" fontWeight="700" letterSpacing="0.02em">PDF</text>
     </svg>
   );
