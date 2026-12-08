@@ -2,7 +2,7 @@ import ExitedTag from '../../../components/exited-tag';
 import styles from './fund-ii.module.css';
 import RecentAdditions from '../RecentAdditions';
 
-// Native, responsive version of the Fund 2 deck. `s` is the deck's published slides keyed by
+// Native, responsive version of the Fund II deck. `s` is the deck's published slides keyed by
 // slide id (props only), so the numbers and copy are the same ones the PDF deck is built from.
 
 const lines = (t) => String(t ?? '').split('\n');
@@ -163,7 +163,7 @@ function Process({ s }) {
   );
 }
 
-// ── Fund 1 ─────────────────────────────────────────────────────────────────
+// ── Fund I ─────────────────────────────────────────────────────────────────
 function FundI({ s, recent, extra }) {
   const dealflow = s['fund-i-dealflow'];
   const stats = s['fund-i-stats'];
@@ -176,7 +176,7 @@ function FundI({ s, recent, extra }) {
   const cxo = s['tech-cxo-map'];
   const near = s['fund-i-near-term'];
   return (
-    <Section id="fund-i" title="Fund 1">
+    <Section id="fund-i" title="Fund I">
       {dealflow && (
         <Group title="Dealflow, from inbound pitch to portfolio">
           <div className={styles.grid3}>
@@ -335,7 +335,7 @@ function FundI({ s, recent, extra }) {
   );
 }
 
-// ── Fund 2 ────────────────────────────────────────────────────────────────
+// ── Fund II ────────────────────────────────────────────────────────────────
 function FlowBox({ tone, title, sub }) {
   return (
     <div className={`${styles.flowBox} ${tone === 'gift' ? styles.flowGift : tone === 'domestic' ? styles.flowDomestic : styles.flowPlain}`}>
@@ -351,7 +351,7 @@ function FundII({ s }) {
   const dep = s['fund-ii-deployment'];
   if (!gov && !terms && !dep) return null;
   return (
-    <Section id="fund-ii" title="Fund 2: structure and terms">
+    <Section id="fund-ii" title="Fund II: structure and terms">
       {terms && (
         <Group title="Key terms">
           <div className={styles.grid3}>
@@ -387,7 +387,7 @@ function FundII({ s }) {
         </Group>
       )}
       {gov && (
-        <Group title={gov.title || 'Proposed structure for Fund 2'}>
+        <Group title={gov.title || 'Proposed structure for Fund II'}>
           <div className={styles.flow}>
             <div className={styles.flowCol}>
               <span className={styles.flowZone}>GIFT City · IFSC</span>
@@ -403,7 +403,7 @@ function FundII({ s }) {
               <span className={styles.flowZone}>India domestic</span>
               <FlowBox tone="domestic" title="Domestic LPs" sub="HNIs · family offices · institutions" />
               <span className={styles.flowArrow} aria-hidden="true" />
-              <FlowBox tone="domestic" title="AIF Fund 2" sub="Domestic LP + GIFT feeder as LP" />
+              <FlowBox tone="domestic" title="AIF Fund II" sub="Domestic LP + GIFT feeder as LP" />
               <span className={styles.flowArrow} aria-hidden="true" />
               <FlowBox title="Portfolio" sub="As approved in the PPM" />
               <span className={styles.flowLabel}>Deploys</span>
@@ -442,7 +442,7 @@ function PortfolioDetail({ s, all }) {
   const companies = all?.length ? all : [...(s['appendix-portfolio']?.companies || []), ...(s['appendix-portfolio-2']?.companies || [])];
   if (!companies.length) return null;
   return (
-    <Section id="portfolio" title="Fund 1 portfolio: company detail">
+    <Section id="portfolio" title="Fund I portfolio: company detail">
       <div className={styles.grid2}>
         {companies.map((c) => (
           <Tile key={c.name} mark={<Logo url={c.logoUrl} name={c.name} size="lg" />} title={<>{c.name} <ExitedTag exited={c.investmentStatus === 'exited'} size="sm" tone="inherit" /></>} sub={c.sector}>
@@ -481,8 +481,8 @@ const NAV = [
   ['team', 'Team'],
   ['thesis', 'Thesis'],
   ['process', 'Process'],
-  ['fund-i', 'Fund 1'],
-  ['fund-ii', 'Fund 2'],
+  ['fund-i', 'Fund I'],
+  ['fund-ii', 'Fund II'],
   ['media', 'Media'],
   ['portfolio', 'Portfolio'],
 ];
@@ -493,7 +493,7 @@ export default function FundIIView({ s, download, recent, extra, all }) {
     <div className={styles.wrap}>
       <header className={styles.hero}>
         <div>
-          <h1 className={styles.heroTitle}>{cover ? `${cover.title} ${cover.numeral}` : 'Yali Capital Fund 2'}</h1>
+          <h1 className={styles.heroTitle}>{cover ? `${cover.title} ${cover.numeral}` : 'Yali Capital Fund II'}</h1>
           <p className={styles.heroSub}>{cover?.subtitle || 'A deep tech fund'} · Investor presentation</p>
         </div>
         {download}

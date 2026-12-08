@@ -61,11 +61,11 @@ export default async function DataroomPage() {
                 <div className={styles.tileHeader}>
                 <div className={styles.tileMark}>1</div>
                 <div className={styles.tileInfo}>
-                  <h2 className={styles.tileTitle}>Fund 2</h2>
+                  <h2 className={styles.tileTitle}>Fund II</h2>
                   <span className={styles.tileCount}>2 documents</span>
                 </div>
               </div>
-              <p className={styles.tileOneLiner}>The Fund 2 presentation, on the web or as a PDF.</p>
+              <p className={styles.tileOneLiner}>The Fund II presentation, on the web or as a PDF.</p>
                 <div className={styles.tileDocs}>
                   <DrTileDoc href="/dataroom/fund-ii" label="View presentation" view />
                   <DrTileDoc href={fundContent.fundIIThesisPresentationUrl} label="Presentation (PDF)" download={`${fundContent.fundIIThesisPresentationUrl}?dl=Fund-II-Thesis-Presentation.pdf`} />
@@ -77,19 +77,19 @@ export default async function DataroomPage() {
               <div className={styles.tileHeader}>
                 <div className={styles.tileMark}>2</div>
                 <div className={styles.tileInfo}>
-                  <h2 className={styles.tileTitle}>Fund 1</h2>
+                  <h2 className={styles.tileTitle}>Fund I</h2>
                   <span className={styles.tileCount}>{fundICount} document{fundICount !== 1 ? 's' : ''}</span>
                 </div>
               </div>
               <p className={styles.tileOneLiner}>The latest quarterly report, on the web or as a PDF.</p>
               <div className={styles.tileDocs}>
                 {latestLPReport?.pdfUrl && (
-                  <DrTileDoc href="/dataroom/fund-i" label={`View Fund 1 quarterly report, ${latestLPReport.quarter} ${latestLPReport.fiscalYear}`} latest view />
+                  <DrTileDoc href="/dataroom/fund-i" label={`View Fund I quarterly report, ${latestLPReport.quarter} ${latestLPReport.fiscalYear}`} latest view />
                 )}
                 {latestLPReport?.pdfUrl && (
                   <DrTileDoc
                     href={latestLPReport.pdfUrl}
-                    label={`Fund 1 quarterly report, ${latestLPReport.quarter} ${latestLPReport.fiscalYear} (PDF)`}
+                    label={`Fund I quarterly report, ${latestLPReport.quarter} ${latestLPReport.fiscalYear} (PDF)`}
                     meta={latestLPReport.quarter && latestLPReport.fiscalYear ? `${latestLPReport.quarter} ${latestLPReport.fiscalYear}` : null}
                     download={`${latestLPReport.pdfUrl}?dl=${latestLPReport.title || 'LP-Report'}.pdf`}
                   />

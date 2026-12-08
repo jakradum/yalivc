@@ -74,7 +74,7 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                   className={`${styles.drSidebarLink}${isActive('fund-ii') ? ` ${styles.drSidebarLinkActive}` : ''}`}
                   onClick={close}
                 >
-                  Fund 2
+                  Fund II
                 </a>
                 <div className={styles.drSidebarSubmenu}>
                   <a
@@ -87,7 +87,7 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                   <a
                     href={fundContent.fundIIThesisPresentationUrl}
                     className={styles.drSidebarSubItem}
-                    onClick={(e) => { openPdf(e, fundContent.fundIIThesisPresentationUrl, 'Fund 2 presentation'); close(); }}
+                    onClick={(e) => { openPdf(e, fundContent.fundIIThesisPresentationUrl, 'Fund II presentation'); close(); }}
                   >
                     Presentation (PDF)
                   </a>
@@ -101,12 +101,12 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                 className={`${styles.drSidebarLink}${isActive('fund-i') ? ` ${styles.drSidebarLinkActive}` : ''}`}
                 onClick={close}
               >
-                Fund 1
+                Fund I
               </a>
               <div className={styles.drSidebarSubmenu}>
                 {latestLPReport?.pdfUrl && (
                   <a href="/dataroom/fund-i" className={styles.drSidebarSubItem} onClick={close}>
-                    Fund 1 report, latest quarter
+                    Fund I report, latest quarter
                   </a>
                 )}
                 {latestLPReport?.pdfUrl && (
@@ -121,7 +121,7 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                       close();
                     }}
                   >
-                    Fund 1 report (PDF)
+                    Fund I report (PDF)
                   </a>
                 )}
               </div>

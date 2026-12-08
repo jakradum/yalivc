@@ -27,6 +27,8 @@ export const ACCESS = {
   pitch: ['pranav@yali.vc', 'gani@yali.vc'],
   // Fund II term vote results (/fund-vote).
   vote: ['pranav@yali.vc', 'gani@yali.vc', 'sunil@yali.vc', 'ajay@yali.vc'],
+  // Who can sign in to the LP portal and the data room (/access): add and change members.
+  access: ['pranav@yali.vc', 'sunil@yali.vc', 'ajay@yali.vc'],
   // Yali Assets (/assets): deck PDFs for the team. Any Yali account.
   assets: null,
 };
