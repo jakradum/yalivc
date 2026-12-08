@@ -22,7 +22,7 @@ import { getRecentAdditions } from '../getRecentAdditions';
 import DeckDownload from './DeckDownload';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Fund I Quarterly Report | Yali Capital Data Room', robots: { index: false, follow: false } };
+export const metadata = { title: 'Fund 1 Quarterly Report | Yali Capital Data Room', robots: { index: false, follow: false } };
 
 // The latest quarterly report as a web page. Built from the same data and rules as the PDF
 // (src/lib/pdfRequestHandler.js: snapshot when one exists, else live compute), and it shows
@@ -81,7 +81,7 @@ export default async function FundIPage() {
       <div className={dr.drLayout}>
         <DrSidebar activeCategory="fund-i" fundContent={fundContent} latestLPReport={latestLPReport} recDocs={recDocs} email={email} />
         <div className={dr.drInnerMain}>
-          <Breadcrumb trail={[['Fund I', '/dataroom#fund-i'], [`Fund I quarterly report ${label}`]]} />
+          <Breadcrumb trail={[['Fund 1', '/dataroom#fund-i'], [`Fund 1 quarterly report ${label}`]]} />
           {view ? (
             <FundIView
               {...view}

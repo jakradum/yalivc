@@ -19,9 +19,9 @@ import { getRecentAdditions } from '../getRecentAdditions';
 import DeckDownload from './DeckDownload';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Fund II Presentation | Yali Capital Data Room', robots: { index: false, follow: false } };
+export const metadata = { title: 'Fund 2 Presentation | Yali Capital Data Room', robots: { index: false, follow: false } };
 
-// The Fund II deck as a web page. Same content as the PDF deck (the deck's published slide
+// The Fund 2 deck as a web page. Same content as the PDF deck (the deck's published slide
 // list, built from the same Supabase data), laid out as a responsive page, not slides.
 export default async function FundIIPage() {
   const cookieStore = await cookies();
@@ -47,7 +47,7 @@ export default async function FundIIPage() {
       <div className={dr.drLayout}>
         <DrSidebar activeCategory="fund-ii" fundContent={fundContent} latestLPReport={latestLPReport} recDocs={recDocs} email={email} />
         <div className={dr.drInnerMain}>
-          <Breadcrumb trail={[['Fund II', '/dataroom#fund-ii'], ['Presentation']]} />
+          <Breadcrumb trail={[['Fund 2', '/dataroom#fund-ii'], ['Presentation']]} />
           <FundIIView s={byId} all={data.appendixPortfolio?.companies} recent={recent} extra={{ funnel: fixture.fundIFunnel, snapshot: fixture.fundIPostExits, exits: fixture.fundIExits }} download={pdfUrl ? <DeckDownload href={`${pdfUrl}?dl=Yali-Capital-Fund-II-Presentation.pdf`} /> : null} />
         </div>
       </div>

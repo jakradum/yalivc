@@ -449,7 +449,7 @@ export default function FundIView({ report, fundSettings, fundMetrics, portfolio
     <div className={styles.wrap}>
       <header className={styles.hero}>
         <div>
-          <h1 className={styles.heroTitle}>Fund I Quarterly Report, {quarter} {fiscalYear}</h1>
+          <h1 className={styles.heroTitle}>Fund 1 Quarterly Report, {quarter} {fiscalYear}</h1>
           <p className={styles.heroSub}>{report.subtitle || fundSettings?.tagline || "Taking India's Deep Tech to new heights"} · As of {asOf} · Latest quarter</p>
         </div>
         {download}

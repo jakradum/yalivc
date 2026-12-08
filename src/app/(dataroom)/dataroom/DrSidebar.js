@@ -31,7 +31,7 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
   useEffect(() => {
     const scrollRoot = document.getElementById('dr-main-scroll');
     if (!scrollRoot) return;
-    const ids = ['fund-i', 'fund-ii', 'others', 'team', 'recommendations'];
+    const ids = ['fund-ii', 'fund-i', 'others', 'team', 'recommendations'];
     const elements = ids.map(id => document.getElementById(id)).filter(Boolean);
     if (!elements.length) return;
     const observer = new IntersectionObserver(
@@ -67,18 +67,46 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
 
           <div className={styles.drSidebarNavItems}>
 
+            {fundContent?.fundIIThesisPresentationUrl && (
+              <div className={styles.drSidebarItem}>
+                <a
+                  href="/dataroom/fund-ii"
+                  className={`${styles.drSidebarLink}${isActive('fund-ii') ? ` ${styles.drSidebarLinkActive}` : ''}`}
+                  onClick={close}
+                >
+                  Fund 2
+                </a>
+                <div className={styles.drSidebarSubmenu}>
+                  <a
+                    href="/dataroom/fund-ii"
+                    className={styles.drSidebarSubItem}
+                    onClick={close}
+                  >
+                    View presentation
+                  </a>
+                  <a
+                    href={fundContent.fundIIThesisPresentationUrl}
+                    className={styles.drSidebarSubItem}
+                    onClick={(e) => { openPdf(e, fundContent.fundIIThesisPresentationUrl, 'Fund 2 presentation'); close(); }}
+                  >
+                    Presentation (PDF)
+                  </a>
+                </div>
+              </div>
+            )}
+
             <div className={styles.drSidebarItem}>
               <a
                 href="/dataroom#fund-i"
                 className={`${styles.drSidebarLink}${isActive('fund-i') ? ` ${styles.drSidebarLinkActive}` : ''}`}
                 onClick={close}
               >
-                Fund I
+                Fund 1
               </a>
               <div className={styles.drSidebarSubmenu}>
                 {latestLPReport?.pdfUrl && (
                   <a href="/dataroom/fund-i" className={styles.drSidebarSubItem} onClick={close}>
-                    Fund I report, latest quarter
+                    Fund 1 report, latest quarter
                   </a>
                 )}
                 {latestLPReport?.pdfUrl && (
@@ -93,39 +121,11 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                       close();
                     }}
                   >
-                    Fund I report (PDF)
+                    Fund 1 report (PDF)
                   </a>
                 )}
               </div>
             </div>
-
-            {fundContent?.fundIIThesisPresentationUrl && (
-              <div className={styles.drSidebarItem}>
-                <a
-                  href="/dataroom/fund-ii"
-                  className={`${styles.drSidebarLink}${isActive('fund-ii') ? ` ${styles.drSidebarLinkActive}` : ''}`}
-                  onClick={close}
-                >
-                  Fund II
-                </a>
-                <div className={styles.drSidebarSubmenu}>
-                  <a
-                    href="/dataroom/fund-ii"
-                    className={styles.drSidebarSubItem}
-                    onClick={close}
-                  >
-                    View presentation
-                  </a>
-                  <a
-                    href={fundContent.fundIIThesisPresentationUrl}
-                    className={styles.drSidebarSubItem}
-                    onClick={(e) => { openPdf(e, fundContent.fundIIThesisPresentationUrl, 'Fund II presentation'); close(); }}
-                  >
-                    Presentation (PDF)
-                  </a>
-                </div>
-              </div>
-            )}
 
             <div className={styles.drSidebarItem}>
               <a
