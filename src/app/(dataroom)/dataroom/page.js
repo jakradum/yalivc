@@ -59,7 +59,7 @@ export default async function DataroomPage() {
             {fundContent?.fundIIThesisPresentationUrl && (
               <section id="fund-ii" className={`${styles.tile} ${styles.tileWide}`}>
                 <div className={styles.tileHeader}>
-                <div className={styles.tileMark}>2</div>
+                <div className={styles.tileMark}>1</div>
                 <div className={styles.tileInfo}>
                   <h2 className={styles.tileTitle}>Fund 2</h2>
                   <span className={styles.tileCount}>2 documents</span>
@@ -75,7 +75,7 @@ export default async function DataroomPage() {
 
             <section id="fund-i" className={`${styles.tile} ${styles.tileWide}`}>
               <div className={styles.tileHeader}>
-                <div className={styles.tileMark}>1</div>
+                <div className={styles.tileMark}>2</div>
                 <div className={styles.tileInfo}>
                   <h2 className={styles.tileTitle}>Fund 1</h2>
                   <span className={styles.tileCount}>{fundICount} document{fundICount !== 1 ? 's' : ''}</span>
@@ -99,7 +99,7 @@ export default async function DataroomPage() {
 
             <section id="team" className={styles.tile}>
               <div className={styles.tileHeader}>
-                <div className={styles.tileMark}>1</div>
+                <div className={styles.tileMark}>3</div>
                 <div className={styles.tileInfo}>
                   <h2 className={styles.tileTitle}>Team</h2>
                   <span className={styles.tileCount}>Investment team</span>
@@ -113,7 +113,7 @@ export default async function DataroomPage() {
 
             <section id="others" className={styles.tile}>
               <div className={styles.tileHeader}>
-                <div className={styles.tileMark}>{othersCount}</div>
+                <div className={styles.tileMark}>4</div>
                 <div className={styles.tileInfo}>
                   <h2 className={styles.tileTitle}>Others</h2>
                   <span className={styles.tileCount}>{othersCount} document</span>
@@ -128,7 +128,7 @@ export default async function DataroomPage() {
             {recDocsFiltered.length > 0 && (
               <section id="recommendations" className={`${styles.tile} ${styles.tileFull}`}>
                 <div className={styles.tileHeader}>
-                <div className={styles.tileMark}>{recDocsFiltered.length}</div>
+                <div className={styles.tileMark}>5</div>
                 <div className={styles.tileInfo}>
                   <h2 className={styles.tileTitle}>Recommendations</h2>
                   <span className={styles.tileCount}>{recDocsFiltered.length} document{recDocsFiltered.length !== 1 ? 's' : ''}</span>
