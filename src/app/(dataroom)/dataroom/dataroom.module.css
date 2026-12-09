@@ -1965,3 +1965,14 @@ a.drSidebarSubItem:hover { color: #830d35; }
 
 /* Landing: the breadcrumb rule runs from the sidebar to the page edge and up to the top bar */
 .drMain > nav.breadcrumb:first-child { margin: -2rem -3rem 1.5rem -3rem; }
+
+/* Sidebar scales with window height (as in the partners portal) so it fits without its own
+   scrollbar; each value reaches its full size at a 900px tall window. */
+.drSidebar { padding-top: 64px; }
+.drSidebarHead { padding: clamp(0.75rem, 2.67vh, 1.5rem) 1.25rem clamp(0.6rem, 2.22vh, 1.25rem); }
+.drSidebarHeadTitle { font-size: clamp(1.125rem, 2.67vh, 1.5rem); }
+:global([data-dataroom]) .drSidebarNav { padding: 0.25rem 0 clamp(0.4rem, 1.1vh, 1rem); }
+:global([data-dataroom]) .drSidebarLink { padding: clamp(0.15rem, 0.8vh, 0.45rem) 1.25rem; }
+.drSidebarSubmenu { padding-bottom: clamp(0.1rem, 0.45vh, 0.4rem); }
+:global([data-dataroom]) .drSidebarSubItem { padding: clamp(0.05rem, 0.22vh, 0.2rem) 1.25rem clamp(0.05rem, 0.22vh, 0.2rem) 2rem; }
+.drSidebarFooter { margin-top: clamp(0.15rem, 0.55vh, 0.5rem); padding: clamp(0.3rem, 0.8vh, 0.75rem) 1.25rem clamp(0.4rem, 1.1vh, 1rem); }
