@@ -118,6 +118,25 @@ export default function TeamPage() {
             </a>
 
 
+            {/* Portal access card (Pranav, Sunil, Ajay only; the page itself enforces that) */}
+            <a href="/team/access/" style={{ textDecoration: 'none', display: 'block' }}>
+              <div style={{
+                border: '1px solid #363636',
+                borderTop: '3px solid #830d35',
+                background: 'rgba(255,255,255,0.88)',
+                padding: '28px 24px',
+                height: '100%',
+                boxSizing: 'border-box',
+              }}>
+                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
+                  Portal access
+                </div>
+                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
+                  Add people to the LP report portal and the data room, and turn their access on or off. Pranav, Sunil and Ajay only.
+                </p>
+              </div>
+            </a>
+
             {/* Portal usage card */}
             <a href="/team/portal-usage/" style={{ textDecoration: 'none', display: 'block' }}>
               <div style={{
