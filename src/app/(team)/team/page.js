@@ -3,15 +3,35 @@ export const metadata = { title: 'Yali Team Portal' };
 const mono = 'var(--font-jetbrains-mono, "JetBrains Mono", monospace)';
 const sans = 'var(--font-inter, "Inter", Arial, sans-serif)';
 
+const TILES = [
+  { href: '/team/leave', icon: 'leave', title: 'Leave & WFH', text: 'Apply for leave or WFH', access: 'Any Yali account' },
+  { href: '/team/travel/', icon: 'travel', title: 'Travel request', text: 'Request and track flight bookings', access: 'Any Yali account' },
+  { href: '/team/admin', icon: 'admin', title: 'Admin Dashboard', text: 'Approve requests, check balances', access: 'Any Yali account' },
+  { href: '/team/assets/', icon: 'assets', title: 'Yali Assets', text: 'Latest Yali decks as PDFs', access: 'Any Yali account' },
+  { href: '/team/access/', icon: 'access', title: 'Portal access', text: 'Manage LP and data room access', access: 'Pranav, Sunil, Ajay' },
+  { href: '/team/portal-usage/', icon: 'usage', title: 'Portal usage', text: 'Who signed in, and when', access: 'Any Yali account' },
+  { href: '/team/pitch-invites/', icon: 'pitch', title: 'Pitch invites', text: 'Send founders pitch slot links', access: 'Pranav, Gani' },
+];
+
 export default function TeamPage() {
   return (
     <div style={{ fontFamily: sans, minHeight: '100vh', background: 'linear-gradient(135deg, #f8f7f5 0%, #e4dfd8 50%, #d8d2cb 100%)', color: '#363636' }}>
       <style>{`
-        .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+        .team-tile { display: flex; flex-direction: column; background: #f7f7f7; border: 1px solid #363636; text-decoration: none; color: inherit; }
+        .team-tile:hover { background: #ffffff; }
+        .team-tile-top { display: flex; align-items: center; gap: 20px; padding: 24px 24px 0; }
+        .team-tile-icon { width: 104px; height: 104px; flex: none; background: #ffffff; border: 1px solid #363636; display: flex; align-items: center; justify-content: center; }
+        .team-tile-icon img { width: 88px; height: 88px; display: block; }
+        .team-tile-title { margin: 0; font-family: ${mono}; font-weight: 400; font-size: 18px; line-height: 1.3; color: #363636; }
+        .team-tile-text { margin: 18px 24px 24px; font-size: 13px; line-height: 1.7; color: #595959; flex: 1; }
+        .team-tile-foot { border-top: 1px solid #363636; padding: 14px 24px; display: flex; gap: 14px; align-items: baseline; }
+        .team-tile-label { font-family: ${mono}; font-size: 10px; letter-spacing: 0.08em; color: #595959; }
+        .team-tile-value { font-family: ${mono}; font-size: 13px; color: #830d35; }
         @media (max-width: 560px) { .team-grid { grid-template-columns: 1fr; } }
       `}</style>
 
-      {/* Nav bar — matches injected nav in leave/admin pages */}
+      {/* Nav bar, matches injected nav in leave/admin pages */}
       <div style={{
         background: '#830d35', height: 52,
         display: 'flex', alignItems: 'center',
@@ -29,152 +49,24 @@ export default function TeamPage() {
         </span>
       </div>
 
-      {/* Centred content */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: 'calc(100vh - 52px)',
-        padding: '40px 24px',
-        boxSizing: 'border-box',
-      }}>
-        <div style={{ width: '100%', maxWidth: 640 }}>
-          <div className="team-grid">
-
-            {/* Leave / WFH card */}
-            <a href="/team/leave" style={{ textDecoration: 'none', display: 'block' }}>
-              <div style={{
-                border: '1px solid #363636',
-                borderTop: '3px solid #830d35',
-                background: 'rgba(255,255,255,0.88)',
-                padding: '28px 24px',
-                height: '100%',
-                boxSizing: 'border-box',
-              }}>
-                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
-                  Leave &amp; WFH
+      <div style={{ maxWidth: 1240, margin: '0 auto', padding: '44px 28px', boxSizing: 'border-box' }}>
+        <div className="team-grid">
+          {TILES.map((t) => (
+            <a key={t.href} href={t.href} className="team-tile">
+              <div className="team-tile-top">
+                <div className="team-tile-icon">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/team-icons/${t.icon}.svg`} alt="" />
                 </div>
-                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
-                  Apply for paid or sick leave, or log a work-from-home day. Balances shown after selecting your name.
-                </p>
+                <h2 className="team-tile-title">{t.title}</h2>
+              </div>
+              <p className="team-tile-text">{t.text}</p>
+              <div className="team-tile-foot">
+                <span className="team-tile-label">ACCESS</span>
+                <span className="team-tile-value">{t.access}</span>
               </div>
             </a>
-
-            {/* Travel request card */}
-            <a href="/team/travel/" style={{ textDecoration: 'none', display: 'block' }}>
-              <div style={{
-                border: '1px solid #363636',
-                borderTop: '3px solid #830d35',
-                background: 'rgba(255,255,255,0.88)',
-                padding: '28px 24px',
-                height: '100%',
-                boxSizing: 'border-box',
-              }}>
-                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
-                  Travel request
-                </div>
-                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
-                  Request a flight booking for yourself or colleagues. Gani approves it, then Karthik Sunder books it with the travel desk.
-                </p>
-              </div>
-            </a>
-
-            {/* Admin dashboard card */}
-            <a href="/team/admin" style={{ textDecoration: 'none', display: 'block' }}>
-              <div style={{
-                border: '1px solid #363636',
-                borderTop: '3px solid #830d35',
-                background: 'rgba(255,255,255,0.88)',
-                padding: '28px 24px',
-                height: '100%',
-                boxSizing: 'border-box',
-              }}>
-                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
-                  Admin Dashboard
-                </div>
-                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
-                  Review and approve requests, check balances, export reports. Sign in with your Yali Microsoft account.
-                </p>
-              </div>
-            </a>
-
-            {/* Yali Assets card (replaces the asset builder, now hidden in _asset-builder and _builder) */}
-            <a href="/team/assets/" style={{ textDecoration: 'none', display: 'block' }}>
-              <div style={{
-                border: '1px solid #363636',
-                borderTop: '3px solid #830d35',
-                background: 'rgba(255,255,255,0.88)',
-                padding: '28px 24px',
-                height: '100%',
-                boxSizing: 'border-box',
-              }}>
-                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
-                  Yali Assets
-                </div>
-                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
-                  The latest Yali decks as PDFs, starting with the investment theses. Any Yali Microsoft account.
-                </p>
-              </div>
-            </a>
-
-
-            {/* Portal access card (Pranav, Sunil, Ajay only; the page itself enforces that) */}
-            <a href="/team/access/" style={{ textDecoration: 'none', display: 'block' }}>
-              <div style={{
-                border: '1px solid #363636',
-                borderTop: '3px solid #830d35',
-                background: 'rgba(255,255,255,0.88)',
-                padding: '28px 24px',
-                height: '100%',
-                boxSizing: 'border-box',
-              }}>
-                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
-                  Portal access
-                </div>
-                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
-                  Add people to the LP report portal and the data room, and turn their access on or off. Pranav, Sunil and Ajay only.
-                </p>
-              </div>
-            </a>
-
-            {/* Portal usage card */}
-            <a href="/team/portal-usage/" style={{ textDecoration: 'none', display: 'block' }}>
-              <div style={{
-                border: '1px solid #363636',
-                borderTop: '3px solid #830d35',
-                background: 'rgba(255,255,255,0.88)',
-                padding: '28px 24px',
-                height: '100%',
-                boxSizing: 'border-box',
-              }}>
-                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
-                  Portal usage
-                </div>
-                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
-                  Which LPs signed in, how long they stayed, and whether they downloaded a report or rated the portal.
-                </p>
-              </div>
-            </a>
-
-            {/* Pitch invites card */}
-            <a href="/team/pitch-invites/" style={{ textDecoration: 'none', display: 'block' }}>
-              <div style={{
-                border: '1px solid #363636',
-                borderTop: '3px solid #830d35',
-                background: 'rgba(255,255,255,0.88)',
-                padding: '28px 24px',
-                height: '100%',
-                boxSizing: 'border-box',
-              }}>
-                <div style={{ fontFamily: mono, fontSize: 18, fontWeight: 400, color: '#363636', marginBottom: 12, lineHeight: 1.3 }}>
-                  Pitch invites
-                </div>
-                <p style={{ fontFamily: sans, fontSize: 13, color: '#595959', lineHeight: 1.7, margin: 0 }}>
-                  Create a founder&apos;s one-time link and code to pick a pitch slot, and see where each invitation stands.
-                </p>
-              </div>
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </div>
