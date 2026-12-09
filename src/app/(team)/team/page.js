@@ -7,7 +7,8 @@ const TILES = [
   { href: '/team/leave', icon: 'leave', title: 'Leave & WFH', text: 'Apply for leave or WFH', access: 'Any Yali account' },
   { href: '/team/travel/', icon: 'travel', title: 'Travel request', text: 'Request and track flight bookings', access: 'Any Yali account' },
   { href: '/team/admin', icon: 'admin', title: 'Admin Dashboard', text: 'Approve requests, check balances', access: 'Any Yali account' },
-  { href: '/team/assets/', icon: 'assets', title: 'Yali Assets', text: 'Latest Yali decks as PDFs', access: 'Any Yali account' },
+  // Yali Assets tile hidden for now. The page still works at /team/assets/; add this line back to show it:
+  // { href: '/team/assets/', icon: 'assets', title: 'Yali Assets', text: 'Latest Yali decks as PDFs', access: 'Any Yali account' },
   { href: '/team/access/', icon: 'access', title: 'Portal access', text: 'Manage LP and data room access', access: 'Pranav, Sunil, Ajay' },
   { href: '/team/portal-usage/', icon: 'usage', title: 'Portal usage', text: 'Who signed in, and when', access: 'Any Yali account' },
   { href: '/team/pitch-invites/', icon: 'pitch', title: 'Pitch invites', text: 'Send founders pitch slot links', access: 'Pranav, Gani' },
