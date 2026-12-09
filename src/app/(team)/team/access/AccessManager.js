@@ -6,6 +6,14 @@ import m from './access.module.css';
 
 const FILTERS = [['all', 'Everyone'], ['lp', 'LP report access'], ['dr', 'Data room access'], ['none', 'Neither']];
 
+// "Added by Ajay, 9 Dec 2026, 11:41 am" (India time). The name comes from the email's first part.
+const addedLine = (a) => {
+  if (!a) return null;
+  const who = String(a.by).split('@')[0];
+  const when = new Date(a.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).replace(' at ', ', ');
+  return `Added by ${who.charAt(0).toUpperCase()}${who.slice(1)}, ${when}`;
+};
+
 export function AccessManager({ initial }) {
   const [people, setPeople] = useState(initial);
   const [q, setQ] = useState('');
@@ -122,8 +130,8 @@ export function AccessManager({ initial }) {
                       const dirty = !!pending[p.email];
                       return (
                         <>
-                          <td className={m.lpCell} style={td}><button type="button" className={`${s.toggle} ${v.lp ? s.toggleOn : ''}`} onClick={() => stage(p, 'lp')}>{v.lp ? 'On' : 'Off'}{dirty && v.lp !== p.lp ? ' *' : ''}</button></td>
-                          <td className={m.drCell} style={td}><button type="button" className={`${s.toggle} ${v.dr ? s.toggleOn : ''}`} onClick={() => stage(p, 'dr')}>{v.dr ? 'On' : 'Off'}{dirty && v.dr !== p.dr ? ' *' : ''}</button></td>
+                          <td className={m.lpCell} style={td}><button type="button" className={`${s.toggle} ${v.lp ? s.toggleOn : ''}`} onClick={() => stage(p, 'lp')}>{v.lp ? 'On' : 'Off'}{dirty && v.lp !== p.lp ? ' *' : ''}</button>{p.lpAdded && <span className={m.added}>{addedLine(p.lpAdded)}</span>}</td>
+                          <td className={m.drCell} style={td}><button type="button" className={`${s.toggle} ${v.dr ? s.toggleOn : ''}`} onClick={() => stage(p, 'dr')}>{v.dr ? 'On' : 'Off'}{dirty && v.dr !== p.dr ? ' *' : ''}</button>{p.drAdded && <span className={m.added}>{addedLine(p.drAdded)}</span>}</td>
                         </>
                       );
                     })()}

@@ -91,6 +91,15 @@ export default function DrSidebar({ activeCategory, fundContent, latestLPReport,
                   >
                     Presentation (PDF)
                   </a>
+                  {fundContent.fundIIThesesOverviewUrl && (
+                    <a
+                      href={fundContent.fundIIThesesOverviewUrl}
+                      className={styles.drSidebarSubItem}
+                      onClick={(e) => { openPdf(e, fundContent.fundIIThesesOverviewUrl, 'Investment theses overview'); close(); }}
+                    >
+                      Investment theses (PDF)
+                    </a>
+                  )}
                 </div>
               </div>
             )}

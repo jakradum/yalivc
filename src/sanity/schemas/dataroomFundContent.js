@@ -26,6 +26,12 @@ export default {
       type: 'file',
       options: { accept: '.pdf' },
     },
+    {
+      name: 'fundIIThesesOverview',
+      title: 'Fund II — Investment Theses Overview',
+      type: 'file',
+      options: { accept: '.pdf' },
+    },
 
     // ── Common ────────────────────────────────────────────────────────────────
     {

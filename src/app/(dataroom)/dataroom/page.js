@@ -62,13 +62,16 @@ export default async function DataroomPage() {
                 <div className={styles.tileMark}>1</div>
                 <div className={styles.tileInfo}>
                   <h2 className={styles.tileTitle}>Fund II</h2>
-                  <span className={styles.tileCount}>2 documents</span>
+                  <span className={styles.tileCount}>{fundContent.fundIIThesesOverviewUrl ? 3 : 2} documents</span>
                 </div>
               </div>
-              <p className={styles.tileOneLiner}>The Fund II presentation, on the web or as a PDF.</p>
+              <p className={styles.tileOneLiner}>{fundContent.fundIIThesesOverviewUrl ? 'The Fund II presentation, on the web or as a PDF, and the investment theses overview.' : 'The Fund II presentation, on the web or as a PDF.'}</p>
                 <div className={styles.tileDocs}>
                   <DrTileDoc href="/dataroom/fund-ii" label="View presentation" view />
                   <DrTileDoc href={fundContent.fundIIThesisPresentationUrl} label="Presentation (PDF)" download={`${fundContent.fundIIThesisPresentationUrl}?dl=Fund-II-Thesis-Presentation.pdf`} />
+                  {fundContent.fundIIThesesOverviewUrl && (
+                    <DrTileDoc href={fundContent.fundIIThesesOverviewUrl} label="Investment theses (PDF)" download={`${fundContent.fundIIThesesOverviewUrl}?dl=Yali-Investment-Theses-Overview.pdf`} />
+                  )}
                 </div>
               </section>
             )}

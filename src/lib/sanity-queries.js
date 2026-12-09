@@ -1255,6 +1255,7 @@ export async function getDataroomFundContent() {
         "pdfUrl": generatedPdf.asset->url
       },
       "fundIIThesisPresentationUrl": fundIIThesisPresentation.asset->url,
+      "fundIIThesesOverviewUrl": fundIIThesesOverview.asset->url,
       commonTeamMembers[]->{
         _id,
         name,

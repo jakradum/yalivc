@@ -432,7 +432,7 @@ export async function getDataroomFundContent() {
   const ctx = new Ctx(DATAROOM);
   const f = first(await ctx.type('dataroomFundContent'));
   if (!f) return null;
-  await ctx.load([f.fundISlideDeck, f.fundILpReport, f.fundIIThesisPresentation, f.commonTeamMembers, f.commonTrackRecord,
+  await ctx.load([f.fundISlideDeck, f.fundILpReport, f.fundIIThesisPresentation, f.fundIIThesesOverview, f.commonTeamMembers, f.commonTrackRecord,
     arr(f.commonRecommendationDocuments)?.map((d) => attr(d, 'file'))], 2);
   // Only a published report (an internal one's title and PDF must not reach the data room).
   const lp = ctx.deref(f.fundILpReport);
@@ -443,6 +443,7 @@ export async function getDataroomFundContent() {
       ? { ...pick(lp, ['_id', 'title', 'quarter', 'fiscalYear']), pdfUrl: ctx.assetUrl(attr(lp, 'generatedPdf', 'asset')) }
       : null,
     fundIIThesisPresentationUrl: ctx.assetUrl(attr(f, 'fundIIThesisPresentation', 'asset')),
+    fundIIThesesOverviewUrl: ctx.assetUrl(attr(f, 'fundIIThesesOverview', 'asset')),
     commonTeamMembers: arr(f.commonTeamMembers)
       ? f.commonTeamMembers.map((ref) => {
         const d = ctx.deref(ref);

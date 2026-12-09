@@ -23,3 +23,5 @@
 .saveBtns { display: flex; gap: 8px; margin-top: 8px; }
 .summary { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; max-height: 40vh; overflow: auto; }
 @media (max-width: 640px) { .saveBar { padding: 12px; } .saveBtns { width: 100%; } .saveBtns > button { flex: 1; min-height: 44px; } }
+
+.added { display: block; margin-top: 4px; font-size: 11px; line-height: 1.35; color: #6b6b6b; }
