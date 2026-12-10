@@ -47,16 +47,4 @@ export async function misFile(path) {
   return res.text();
 }
 
-// What the app registration can actually do: its granted roles and whether it can
-// see the two folders. Returns statuses and permission names only.
-export async function misStatus() {
-  try {
-    const claims = JSON.parse(Buffer.from((await token()).split('.')[1], 'base64url').toString());
-    const [source, output] = await Promise.all([SOURCE, OUTPUT].map(async (p) => (await graph(at(p))).status));
-    return { token: 'ok', roles: claims.roles || [], sourceFolder: source, outputFolder: output };
-  } catch (e) {
-    return { error: e.message };
-  }
-}
-
 export const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };
