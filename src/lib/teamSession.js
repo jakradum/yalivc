@@ -31,6 +31,8 @@ export const ACCESS = {
   access: ['pranav@yali.vc', 'sunil@yali.vc', 'ajay@yali.vc'],
   // Yali Assets (/assets): deck PDFs for the team. Any Yali account.
   assets: null,
+  // Portfolio MIS dashboard (/mis). Any Yali account.
+  mis: null,
 };
 
 const secret = () => process.env.PORTAL_AUTH_SECRET;
