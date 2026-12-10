@@ -6,6 +6,8 @@ const FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fa
 const CSS = `
 :root,:root[data-theme]{color-scheme:light;--bg:#efefef;--panel:#fff;--ink:#363636;--mute:#6b6b6b;--line:#d4d4d4;--mar:#830d35;--m1:#830d35;--gold:#ebde84;--slate:#8a8a8a;--rose:#c4718a;--grey:#bdbdbd}
 *,*::before,*::after{border-radius:0!important}
+svg rect{rx:0;ry:0}
+svg path,svg circle,svg line{stroke-linecap:butt;stroke-linejoin:miter}
 body,svg text,.cell,.pbtn,.mchip,.logo{font-family:Inter,'Segoe UI',Arial,sans-serif!important}
 h1,h2,h3,.brand b,.tile .v,.rv b{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:-.02em}
 a{color:#830d35}
@@ -36,20 +38,6 @@ table.std th:first-child,table.std td:first-child{background:#fff}
 .logo img{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
 .logo.big{width:56px;height:56px}
 .card{padding:24px}.card>h2{margin:0 -24px 12px;padding:0 24px 12px;border-bottom:1px solid #363636;font-size:18px;font-weight:600;color:#1a1a1a}
-@media(min-width:900px){
-body{padding-left:240px}
-.mast{position:fixed;top:0;bottom:0;left:0;width:240px;overflow-y:auto;background:#fff;border-right:1px solid #363636;color:#333}
-.mast .wrap{padding:0}
-.brand{display:block;background:#830d35;color:#fff;padding:clamp(.75rem,2.67vh,1.5rem) 1.25rem}
-.brand b{display:block;font-size:clamp(1.125rem,2.67vh,1.5rem)}
-#asof{display:block;margin-top:4px;font-size:.75rem}
-.tabs{flex-direction:column;flex-wrap:nowrap;gap:0;margin:0;padding:.5rem 0 1rem}
-.tab,.tab:hover{color:#333;min-height:0;padding:clamp(.2rem,.8vh,.45rem) 1.25rem;font-size:.8125rem;font-weight:400;gap:.625rem;background:none}
-.tab:hover{background:#efefef}
-.tab[aria-current=page],.tab[aria-current=page]:hover{background:#830d35;color:#fff}
-.tab .dot,.tab .pill{margin-left:auto}
-.tab .logo{width:24px;height:22px}
-}
 .yp-box{background:#fff;border:1px solid #363636;padding:24px;margin-bottom:16px}
 .yp-box h2{font-size:18px;font-weight:600;color:#1a1a1a;margin:0 -24px 16px;padding:0 24px 12px;border-bottom:1px solid #363636}
 .yp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
@@ -63,7 +51,47 @@ body{padding-left:240px}
 .yp-metrics{display:flex;gap:1.5rem;margin:0 -1.25rem;padding:.75rem 1.25rem 0;border-top:1px solid #363636}
 .yp-metrics span{display:block;font:600 .5625rem 'JetBrains Mono',monospace;color:#666;text-transform:uppercase;letter-spacing:.03em}
 .yp-metrics b{font:600 .875rem 'JetBrains Mono',monospace;color:#830d35}
+
+/* Same page chrome as the other team pages */
+body{background:linear-gradient(135deg,#f8f7f5 0%,#e4dfd8 50%,#d8d2cb 100%) fixed;min-height:100vh}
+.tm-bar{background:#830d35;height:52px;display:flex;align-items:center;padding:0 28px;gap:14px;border-bottom:1px solid #363636}
+.tm-bar a{display:flex;align-items:center;height:100%}
+.tm-bar img{height:22px;width:auto;filter:brightness(0) invert(1);display:block}
+.tm-bar i{width:1px;height:16px;background:rgba(239,239,239,.25)}
+.tm-title{font:400 13px 'JetBrains Mono',monospace;color:#efefef}
+.tm-email{margin-left:auto;font:400 12px 'JetBrains Mono',monospace;color:rgba(239,239,239,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-out{font:400 11px 'JetBrains Mono',monospace;background:none;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.35);padding:4px 10px;cursor:pointer;white-space:nowrap}
+.tm-out:hover{color:#fff;border-color:#fff}
+.yali-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:11px 28px;font:400 12px/1.4 'JetBrains Mono',monospace;color:#595959;background:#efefef}
+.yali-crumbs.top{border-bottom:1px solid #363636}.yali-crumbs.bottom{border-top:1px solid #363636;margin-top:48px}
+.yali-crumbs a{color:#363636;text-decoration:none}.yali-crumbs a:hover{color:#830d35;text-decoration:underline}
+.yali-crumbs .sep{color:#9a9590}.yali-crumbs .here{color:#830d35;font-weight:700}
+.wrap{max-width:1200px;padding:0 16px}
+main .wrap{padding-top:28px;padding-bottom:16px}
+h1{font-size:22px;font-weight:400}
+h2,.card>h2,.yp-box h2{font-size:15px;font-weight:400;color:#363636}
+.tile,.card,.yp-box,.ku a{background:rgba(255,255,255,.88);border:1px solid #363636;border-top:3px solid #830d35}
+.ku a{border-top:1px solid #363636;border-left:6px solid var(--c)}
+.mis-nav{padding-top:24px}
+.mis-nav .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;overflow:visible}
+.mis-nav .tab,.mis-nav .tab:hover{color:#363636;background:#fff;border:1px solid #c9c3bb;min-height:40px;padding:6px 12px;font-size:13px;font-weight:500}
+.mis-nav .tab:hover{border-color:#830d35}
+.mis-nav .tab[aria-current=page]{background:#830d35;border-color:#830d35;color:#fff}
+.mis-nav .tab .logo{width:24px;height:22px}
+#asof{display:block;margin-top:10px;font-size:12px;color:#6b6b6b}
+@media(max-width:600px){.tm-email{display:none}.tm-out{margin-left:auto}.yali-crumbs,.tm-bar{padding-left:16px;padding-right:16px}}
 `;
+
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+// Top bar, breadcrumb and company switcher in place of the page's own masthead.
+// The ids (tabs, asof) are the ones the page's script fills in.
+const header = (email) => `<header>
+<div class="tm-bar"><a href="/team/"><img src="/favicon.svg" alt="Yali"></a><i></i><span class="tm-title">Portfolio MIS</span><span class="tm-email">${escHtml(email)}</span>
+<button class="tm-out" type="button" onclick="fetch('/api/team-auth/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})}).then(()=>location.href='/sign-in')">Sign out</button></div>
+<nav class="yali-crumbs top" aria-label="Breadcrumb"></nav>
+<div class="wrap mis-nav"><nav class="tabs" id="tabs" aria-label="Companies"></nav><span id="asof">Loading…</span></div>
+</header>`;
 
 // Company tiles on the overview, built like the portal's, from the page's own data
 // (D, rs, mo, logo and friends). The page wraps its script in a block, so this goes inside it.
@@ -86,15 +114,31 @@ const TILES = `
     box.innerHTML = '<h2>Portfolio companies</h2><div class="yp-grid">' + active().map(tile).join('') + '</div>';
     view.querySelector('.tiles').after(box);
   };
-  new MutationObserver(add).observe(view, { childList: true });
+  const crumbs = () => {
+    const slug = (location.hash.match(/^#co-([a-z0-9]+)/) || [])[1];
+    const name = slug && D.co[slug]?.name;
+    const sep = '<span class="sep" aria-hidden="true">/</span>';
+    const html = '<a href="/team/">Team</a>' + sep + (name
+      ? '<a href="#overview">Portfolio MIS</a>' + sep + '<span class="here" aria-current="page">' + esc(name) + '</span>'
+      : '<span class="here" aria-current="page">Portfolio MIS</span>');
+    document.querySelectorAll('.yali-crumbs').forEach((n) => { n.innerHTML = html; });
+  };
+  crumbs();
+  addEventListener('hashchange', crumbs);
+  new MutationObserver(() => { add(); crumbs(); }).observe(view, { childList: true });
 })();
 `;
 
-export function applyYaliStyle(html) {
+export function applyYaliStyle(html, email = '') {
   return html
+    // Chart bars carry their own corner radius and round line ends as SVG attributes.
+    .replace(/ r([xy])="\d+"/g, ' r$1="0"')
+    .replace(/ stroke-line(cap|join)="round"/g, '')
     .replace(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Manrope[^>]*>/, FONTS)
-    // Monogram-only rule: no "Yali Capital" wordmark in the masthead. No arrow glyphs.
-    .replace('<b>Yali Capital</b>Portfolio MIS · ', '<b>Portfolio MIS</b>')
+    .replace(/<header class="mast">[\s\S]*?<\/header>/, () => header(email))
+    .replace('<div id="tip" role="tooltip"></div>', '<nav class="yali-crumbs bottom" aria-label="Breadcrumb"></nav>\n<div id="tip" role="tooltip"></div>')
+    .replace('<h1>Yali MIS</h1>', '<h1>Portfolio MIS</h1>')
+    // No arrow glyphs.
     .replace(/(['"`])↓\1/g, '$1−$1')
     .replace(/(['"`])↑\1/g, '$1+$1')
     .replace(/(['"`])→\1/g, '$1×$1')
