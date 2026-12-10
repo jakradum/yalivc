@@ -23,8 +23,8 @@ export const ACCESS = {
   travel: ['gani@yali.vc', 'pranav@yali.vc', 'skarthikeyan@yali.vc'],
   // LP portal usage (who signed in, time spent, downloads, ratings). Any Yali account.
   usage: null,
-  // Pitch scheduler invitations (/pitch-invites): create a founder's link and code.
-  pitch: ['pranav@yali.vc', 'gani@yali.vc'],
+  // Pitch scheduler invitations (/pitch-invites): create a founder's link and code. Any Yali account.
+  pitch: null,
   // Fund II term vote results (/fund-vote).
   vote: ['pranav@yali.vc', 'gani@yali.vc', 'sunil@yali.vc', 'ajay@yali.vc'],
   // Who can sign in to the LP portal and the data room (/access): add and change members.

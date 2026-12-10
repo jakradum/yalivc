@@ -11,7 +11,7 @@ const TILES = [
   // { href: '/team/assets/', icon: 'assets', title: 'Yali Assets', text: 'Latest Yali decks as PDFs', access: 'Any Yali account' },
   { href: '/team/access/', icon: 'access', title: 'Portal access', text: 'Manage LP and data room access', access: 'Pranav, Sunil, Ajay' },
   { href: '/team/portal-usage/', icon: 'usage', title: 'Portal usage', text: 'Who signed in, and when', access: 'Any Yali account' },
-  { href: '/team/pitch-invites/', icon: 'pitch', title: 'Pitch invites', text: 'Send founders pitch slot links', access: 'Pranav, Gani' },
+  { href: '/team/pitch-invites/', icon: 'pitch', title: 'Pitch invites', text: 'Send founders pitch slot links', access: 'Any Yali account' },
 ];
 
 export default function TeamPage() {
