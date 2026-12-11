@@ -74,10 +74,7 @@ const portableComponents = {
     ),
   },
   block: {
-    normal: ({ children, value }) => {
-      const quoted = /^["“]/.test((value.children || []).map((c) => c.text).join('').trim());
-      return <p className={quoted ? styles.ptQuoted : styles.ptBody}>{children}</p>;
-    },
+    normal: ({ children }) => <p className={styles.ptBody}>{children}</p>,
     h2: ({ children }) => <h2 className={styles.ptH2}>{children}</h2>,
     h3: ({ children }) => <h3 className={styles.ptH3}>{children}</h3>,
     blockquote: ({ children }) => <blockquote className={styles.ptBlockQuote}><p>{children}</p></blockquote>,
@@ -159,17 +156,17 @@ export default async function BlogPost({ params }) {
                 Questions about this press release? <a href="/contact" className={styles.ptLink}>Contact us</a>
               </p>
             )}
+          </div>
 
-              {/* Share */}
-              <div className={styles.spreadBlock}>
-                <p className={styles.spreadLabel}>Share</p>
-                <div className={styles.shareIcons}>
-                  <a href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on X"><XIcon size={20} color="#830d35" /></a>
-                  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on LinkedIn"><LinkedInIcon size={20} color="#830d35" /></a>
-                  <a href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on WhatsApp"><WhatsAppIcon size={20} color="#830d35" /></a>
-                  <a href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`} className={styles.shareIcon} aria-label="Share via Email"><EmailIcon size={20} color="#830d35" /></a>
-                </div>
-              </div>
+          {/* Share */}
+          <div className={styles.spreadBlock}>
+            <p className={styles.spreadLabel}>Share</p>
+            <div className={styles.shareIcons}>
+              <a href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on X"><XIcon size={20} color="#830d35" /></a>
+              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on LinkedIn"><LinkedInIcon size={20} color="#830d35" /></a>
+              <a href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on WhatsApp"><WhatsAppIcon size={20} color="#830d35" /></a>
+              <a href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`} className={styles.shareIcon} aria-label="Share via Email"><EmailIcon size={20} color="#830d35" /></a>
+            </div>
           </div>
         </article>
         <div className={styles.bottomCrumb}>

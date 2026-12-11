@@ -96,20 +96,14 @@
 .column {
   max-width: 736px;
   margin: 0 auto;
-  padding: 44px 28px 40px;
+  padding: 44px 28px 24px;
 }
 
-.ptBody,
-.ptQuoted {
+.ptBody {
   font-family: var(--font-inter), sans-serif;
   font-size: 17px;
   line-height: 1.7;
   margin: 0 0 20px 0;
-}
-
-.ptQuoted {
-  border-left: 4px solid #830d35;
-  padding: 2px 0 2px 22px;
 }
 
 .ptH2 {
@@ -130,8 +124,7 @@
 
 .ptPullQuote,
 .ptBlockQuote {
-  border-left: 4px solid #830d35;
-  padding-left: 22px;
+  padding-left: 26px;
   margin: 1.6rem 0;
 }
 
@@ -200,9 +193,8 @@
 /* ── Share ── */
 
 .spreadBlock {
-  margin-top: 32px;
-  padding-top: 16px;
   border-top: 1px solid #363636;
+  padding: 20px max(28px, calc((100% - 736px) / 2)) 28px;
 }
 
 .spreadLabel {
@@ -267,8 +259,11 @@
     padding: 28px 18px;
   }
 
-  .ptBody,
-  .ptQuoted {
+  .spreadBlock {
+    padding: 18px 18px 24px;
+  }
+
+  .ptBody {
     font-size: 16px;
   }
 }
