@@ -2,13 +2,11 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { TEAM_COOKIE, verifyTeamSession, canAccess } from './teamSession';
 
-// Portfolio MIS: the dashboard page and its JSON are read from OneDrive through
-// Microsoft Graph, never kept in git, /public or Supabase (company figures are
-// confidential). Every request re-checks the team session. MIS_GRAPH_* is the
-// app registration for this, separate from MS_GRAPH_* (scheduler calendar).
-const DRIVE = 'b!xTSYgBCdAU2YrwXTIyLJliZMx3CJW-RDoINsit6MaXwBsDhxehfJQqyxSX7t8NHr';
-const SOURCE = 'Finance/Portfolio Investments - Data';
-const OUTPUT = `${SOURCE}/MIS dashboard`; // the pipeline's site/ folder: index.html + data/
+// Portfolio MIS: the dashboard page and its JSON are read from the private
+// Supabase bucket `mis`, never kept in git or /public (this repository is public
+// and company figures are confidential). Source files stay in OneDrive. Every
+// request re-checks the team session.
+const BUCKET = 'mis';
 const ALLOWED = /^(index\.html|data\/(manifest\.json|[a-z0-9]+\/(company|\d{4}-\d{2}|FY\d{4}-\d{2})\.json))$/;
 
 export async function misViewer() {
@@ -16,45 +14,18 @@ export async function misViewer() {
   return email && canAccess('mis', email) ? email : null;
 }
 
-let cached; // { token, until }
-async function token() {
-  if (cached && Date.now() < cached.until) return cached.token;
-  const { MIS_GRAPH_TENANT_ID: tenant, MIS_GRAPH_CLIENT_ID: id, MIS_GRAPH_CLIENT_SECRET: secret } = process.env;
-  if (!tenant || !id || !secret) throw new Error('MIS_GRAPH_* is not configured');
-  const res = await fetch(`https://login.microsoftonline.com/${tenant.trim()}/oauth2/v2.0/token`, {
-    method: 'POST',
-    body: new URLSearchParams({ client_id: id.trim(), client_secret: secret.trim(), grant_type: 'client_credentials', scope: 'https://graph.microsoft.com/.default' }),
-    cache: 'no-store',
-  });
-  const body = await res.json();
-  // Only the AADSTS code: the description can echo request details.
-  if (!res.ok) throw new Error(`token ${res.status} ${body.error} ${String(body.error_description).split(':')[0]}`);
-  cached = { token: body.access_token, until: Date.now() + (body.expires_in - 120) * 1000 };
-  return cached.token;
-}
-
-const graph = async (path) => fetch(`https://graph.microsoft.com/v1.0/drives/${DRIVE}/${path}`, {
-  headers: { Authorization: `Bearer ${await token()}` },
-  cache: 'no-store',
-});
-const at = (path) => `root:/${path.split('/').map(encodeURIComponent).join('/')}:`;
-
 export async function misFile(path) {
   if (!ALLOWED.test(path)) return null;
-  const res = await graph(`${at(`${OUTPUT}/${path}`)}/content`);
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`OneDrive read → ${res.status}`);
+  const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
+  if (!url || !key) throw new Error('Supabase is not configured');
+  const res = await fetch(`${url.trim().replace(/\/$/, '')}/storage/v1/object/${BUCKET}/${path}`, {
+    headers: { apikey: key.trim(), Authorization: `Bearer ${key.trim()}` },
+    cache: 'no-store',
+  });
+  // Storage answers a missing object with 400 or 404.
+  if (res.status === 400 || res.status === 404) return null;
+  if (!res.ok) throw new Error(`MIS read ${res.status}`);
   return res.text();
-}
-
-// TEMP diagnostic: names (not contents) of what the app sees in the two folders.
-export async function misListing() {
-  const kids = async (p) => {
-    const r = await graph(`${at(p)}/children?$select=name,folder,size&$top=200`);
-    if (!r.ok) return { status: r.status };
-    return (await r.json()).value.map((x) => (x.folder ? `${x.name}/ (${x.folder.childCount})` : x.name));
-  };
-  return { source: await kids(SOURCE), output: await kids(OUTPUT), outputData: await kids(`${OUTPUT}/data`) };
 }
 
 export const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };
