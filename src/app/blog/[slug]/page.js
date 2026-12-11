@@ -3,8 +3,8 @@ import { urlFor } from '@/sanity/client';
 import { PortableText } from '@portabletext/react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import Link from 'next/link';
 import JsonLd from '../../components/JsonLd';
+import Breadcrumb from '../../components/breadcrumb';
 import { XIcon } from '@/app/components/icons/small-icons/x-icon';
 import { LinkedInIcon } from '@/app/components/icons/small-icons/linkedin-icon';
 import { WhatsAppIcon } from '@/app/components/icons/small-icons/whatsapp-icon';
@@ -74,7 +74,10 @@ const portableComponents = {
     ),
   },
   block: {
-    normal: ({ children }) => <p className={styles.ptBody}>{children}</p>,
+    normal: ({ children, value }) => {
+      const quoted = /^["“]/.test((value.children || []).map((c) => c.text).join('').trim());
+      return <p className={quoted ? styles.ptQuoted : styles.ptBody}>{children}</p>;
+    },
     h2: ({ children }) => <h2 className={styles.ptH2}>{children}</h2>,
     h3: ({ children }) => <h3 className={styles.ptH3}>{children}</h3>,
     blockquote: ({ children }) => <blockquote className={styles.ptBlockQuote}><p>{children}</p></blockquote>,
@@ -118,15 +121,16 @@ export default async function BlogPost({ params }) {
       }} />
 
       <div className={styles.page}>
-        <div className={styles.column}>
+        <article className={styles.box}>
+          <div className={styles.cells}>
+            <span>{typeLabel}</span>
+            <span>{formatDate(post.publishedAt)}</span>
+            <span>{mins} min read</span>
+          </div>
 
-          {/* Title block */}
           <div className={styles.titleBlock}>
-            <p className={styles.editionLabel}>
-              {typeLabel} · {formatDate(post.publishedAt)} · {mins} min read
-            </p>
             <h1 className={styles.title}>{post.title}</h1>
-            {post.author?.name && (
+            {post.contentType !== 'press-release' && post.author?.name && (
               <div className={styles.authorRow}>
                 {post.author.photo && (
                   <img src={post.author.photo} alt={post.author.name} className={styles.authorPhoto} />
@@ -139,45 +143,37 @@ export default async function BlogPost({ params }) {
             )}
           </div>
 
-          {/* Featured image */}
           {post.featuredImage?.asset?.url && (
-            <figure className={styles.coverFigure}>
-              <img
-                src={post.featuredImage.asset.url}
-                alt={post.featuredImage.alt || post.title}
-                className={styles.coverImg}
-              />
-            </figure>
+            <img
+              src={post.featuredImage.asset.url}
+              alt={post.featuredImage.alt || post.title}
+              className={styles.coverImg}
+            />
           )}
 
-          {/* Body */}
-          <div className={styles.body}>
+          <div className={styles.column}>
             {post.body && <PortableText value={post.body} components={portableComponents} />}
+
+            {post.contentType === 'press-release' && (
+              <p className={styles.pressNote}>
+                Questions about this press release? <a href="/contact" className={styles.ptLink}>Contact us</a>
+              </p>
+            )}
+
+              {/* Share */}
+              <div className={styles.spreadBlock}>
+                <p className={styles.spreadLabel}>Share</p>
+                <div className={styles.shareIcons}>
+                  <a href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on X"><XIcon size={20} color="#830d35" /></a>
+                  <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on LinkedIn"><LinkedInIcon size={20} color="#830d35" /></a>
+                  <a href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on WhatsApp"><WhatsAppIcon size={20} color="#830d35" /></a>
+                  <a href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`} className={styles.shareIcon} aria-label="Share via Email"><EmailIcon size={20} color="#830d35" /></a>
+                </div>
+              </div>
           </div>
-
-          {post.contentType === 'press-release' && (
-            <p className={styles.pressNote}>
-              Questions about this press release? <a href="/contact" className={styles.ptLink}>Contact us</a>
-            </p>
-          )}
-
-          {/* Share */}
-          <div className={styles.spreadBlock}>
-            <p className={styles.spreadLabel}>Share</p>
-            <div className={styles.shareIcons}>
-              <a href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on X"><XIcon size={20} color="#830d35" /></a>
-              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on LinkedIn"><LinkedInIcon size={20} color="#830d35" /></a>
-              <a href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer" className={styles.shareIcon} aria-label="Share on WhatsApp"><WhatsAppIcon size={20} color="#830d35" /></a>
-              <a href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`} className={styles.shareIcon} aria-label="Share via Email"><EmailIcon size={20} color="#830d35" /></a>
-            </div>
-          </div>
-
-          {/* Footer */}
-          <footer className={styles.footerStrip}>
-            <span className={styles.footerLeft}>Yali Capital · Deep Tech Fund</span>
-            <Link href="/blog" className={styles.footerRight}>All posts ↗</Link>
-          </footer>
-
+        </article>
+        <div className={styles.bottomCrumb}>
+          <Breadcrumb />
         </div>
       </div>
     </>
