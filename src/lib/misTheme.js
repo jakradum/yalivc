@@ -80,6 +80,36 @@ h2,.card>h2,.yp-box h2{font-size:15px;font-weight:400;color:#363636}
 .mis-nav .tab .logo{width:24px;height:22px}
 #asof{display:block;margin-top:10px;font-size:12px;color:#6b6b6b}
 @media(max-width:600px){.tm-email{display:none}.tm-out{margin-left:auto}.yali-crumbs,.tm-bar{padding-left:16px;padding-right:16px}}
+/* Overview and company switcher, design "C" (11 Dec 2026) */
+.mis-nav .tabs{gap:0;flex-wrap:nowrap;overflow-x:auto;border:1px solid #363636;background:#fff}
+.mis-nav .tab,.mis-nav .tab:hover{flex:1 0 auto;justify-content:center;gap:10px;min-height:72px;padding:10px 14px;border:0;border-right:1px solid #363636;font-weight:600;font-size:14px}
+.mis-nav .tab:last-child{border-right:0}
+.mis-nav .tab:hover{background:#efefef}
+.mis-nav .tab[aria-current=page],.mis-nav .tab[aria-current=page]:hover{background:#830d35;color:#fff}
+.mis-nav .tab[href^="#co-"][aria-current=page],.mis-nav .tab[href^="#co-"][aria-current=page]:hover{background:#ebde84;color:#363636}
+.logo img{mix-blend-mode:multiply}
+.logo,.mis-nav .tab .logo,.yp-head .logo,.tab[aria-current=page] .logo{background:none!important;border:0;width:58px;height:44px;display:inline-grid;place-items:center;flex:none;position:static}
+.logo.big{width:76px;height:58px}
+.logo img{position:static;display:block;object-fit:contain}
+.logo b{font:700 13px 'JetBrains Mono',monospace;color:#363636}
+#asof{display:none}
+.tile,.card,.yp-box{background:#fff;border:1px solid #363636}
+.tiles .tile{padding:20px}
+.tiles .k{font:600 13px Inter,Arial,sans-serif;color:#830d35;text-transform:none;letter-spacing:0}
+.tiles .hb,.tiles .viz,.tiles .tile [data-tip]{display:none!important}
+.mis-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:16px}
+.mis-two .yp-box{padding:0;margin:0}
+.mis-two h2{margin:0;padding:14px 24px;font-size:16px;font-weight:700}
+.mis-rw,.mis-ku{display:grid;align-items:center;text-decoration:none;color:inherit;border-bottom:1px solid #d4d4d4}
+.mis-rw:last-child,.mis-ku:last-child{border-bottom:0}
+.mis-rw:hover,.mis-ku:hover{background:#efefef}
+.mis-rw{grid-template-columns:58px 110px minmax(0,1fr) 70px;gap:12px;padding:14px 24px}
+.mis-rw>b,.mis-rw em{font:700 13px 'JetBrains Mono',monospace;font-style:normal}
+.mis-rw em{text-align:right}
+.mis-rw .bar{height:12px;background:#efefef}.mis-rw:hover .bar{background:#fff}.mis-rw .bar i{display:block;height:100%;background:#830d35}
+.mis-ku{grid-template-columns:9px minmax(0,1fr);column-gap:12px;row-gap:6px;padding:14px 24px;line-height:1.35}
+.mis-ku i{width:9px;height:9px}.mis-ku b{font-size:14px}.mis-ku span{grid-column:2;color:#666;font-size:13px}
+@media(max-width:800px){.mis-two{grid-template-columns:1fr}.mis-rw{grid-template-columns:58px minmax(0,1fr) 60px}.mis-rw .bar{display:none}}
 `;
 
 const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -95,9 +125,45 @@ const header = (email) => `<header>
 
 // Company tiles on the overview, built like the portal's, from the page's own data
 // (D, rs, mo, logo and friends). The page wraps its script in a block, so this goes inside it.
-const TILES = `
+const TILES = String.raw`
 (() => {
   const view = document.getElementById('view');
+  // The top of the overview: summary tiles, then runway beside the key updates.
+  const top = (tiles) => {
+    const cos = active();
+    const months = [...new Set(cos.flatMap((s) => per(s).filter(isM)))].sort();
+    const long = (p) => new Date(p + '-01').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    const sub = view.querySelector('.head .sub');
+    if (sub && months.length) sub.textContent = long(months.at(-1)) + ', ₹ Crore';
+    const text = [['Cash across portfolio', cos.length + ' companies'], ['Monthly net burn', 'Latest month'], ['Revenue this year'], ['Under 3 months of cash'], ['Months failing checks', months.length ? long(months[0]).split(' ')[0] + ' to ' + long(months.at(-1)).split(' ')[0] : '']];
+    tiles.querySelectorAll('.tile').forEach((tile, i) => {
+      const [k, s] = text[i] || [];
+      if (k) tile.querySelector('.k').textContent = k;
+      if (s === undefined) return;
+      let line = tile.querySelector('.s');
+      if (!line) { line = document.createElement('span'); line.className = 's'; tile.append(line); }
+      line.textContent = s;
+    });
+    const runway = (s) => rw(latest(s)).yali_base?.months;
+    const rows = cos.slice().sort((a, b) => (runway(a) ?? 99) - (runway(b) ?? 99)).map((s) => {
+      const r = rw(latest(s));
+      const b = runway(s);
+      const tip = D.co[s].name + '\nYali base: ' + mo(b) + ' months\nYali downside: ' + mo(r.yali_downside?.months) + ' months\nAs per MIS: ' + mo(r.reported?.months) + ' months';
+      const label = b != null ? mo(b) + ' mo' : r.status_band === 'cash_generative' ? 'Cash positive' : 'n/a';
+      return '<a class="mis-rw" href="#co-' + esc(s) + '" data-tip="' + esc(tip) + '">' + logo(s) + '<b>' + esc(D.co[s].name) + '</b><span class="bar">' + (b != null ? '<i style="width:' + Math.max(0, Math.min(100, b / 18 * 100)) + '%"></i>' : '') + '</span><em>' + label + '</em></a>';
+    }).join('');
+    const ku = view.querySelector('.ku');
+    const updates = [...(ku?.querySelectorAll('a') || [])].map((a) => '<a class="mis-ku" href="' + esc(a.getAttribute('href')) + '"><i style="background:' + esc(a.style.getPropertyValue('--c')) + '"></i><b>' + esc(a.querySelector('b')?.textContent) + '</b><span>' + esc(a.querySelector('.t')?.textContent || '') + '</span></a>').join('');
+    ku?.closest('section').remove();
+    const two = document.createElement('div');
+    two.className = 'mis-two';
+    two.innerHTML = '<section class="yp-box"><h2>Runway</h2>' + rows + '</section><section class="yp-box"><h2>Key updates</h2>' + updates + '</section>';
+    tiles.after(two);
+    // The old runway chart is replaced; the card beside it takes the full width.
+    const old = view.querySelector('.g2');
+    if (old && old.children.length === 2) { old.firstElementChild.remove(); old.classList.remove('g2'); }
+    return two;
+  };
   const add = () => {
     if (!D.man || /^#co-/.test(location.hash) || view.querySelector('.yp-box') || !view.querySelector('.tiles')) return;
     const tile = (s) => {
@@ -112,7 +178,7 @@ const TILES = `
     const box = document.createElement('section');
     box.className = 'yp-box';
     box.innerHTML = '<h2>Portfolio companies</h2><div class="yp-grid">' + active().map(tile).join('') + '</div>';
-    view.querySelector('.tiles').after(box);
+    top(view.querySelector('.tiles')).after(box);
   };
   const crumbs = () => {
     const slug = (location.hash.match(/^#co-([a-z0-9]+)/) || [])[1];
@@ -129,6 +195,9 @@ const TILES = `
 })();
 `;
 
+// Logos come ready-sized from the portal's records (misPortal.js).
+const LOGO = "const logo=(slug,big)=>{const p=(D.man.portal||{})[slug]||{},k=big?1.3:1;return '<span class=\"logo'+(big?' big':'')+'\">'+(p.logo?'<img src=\"'+esc(p.logo)+'\" alt=\"\" style=\"width:'+Math.round(p.w*k)+'px;height:'+Math.round(p.h*k)+'px\">':'<b>'+esc(((D.co[slug]||{}).name||slug).slice(0,2).toUpperCase())+'</b>')+'</span>'};\n";
+
 export function applyYaliStyle(html, email = '') {
   return html
     // Chart bars carry their own corner radius and round line ends as SVG attributes.
@@ -142,6 +211,7 @@ export function applyYaliStyle(html, email = '') {
     .replace(/(['"`])↓\1/g, '$1−$1')
     .replace(/(['"`])↑\1/g, '$1+$1')
     .replace(/(['"`])→\1/g, '$1×$1')
+    .replace(/const logo=\(slug,big\)=>\{.*\};\n/, () => LOGO)
     .replace('</head>', `<style>${CSS}</style>\n</head>`)
     .replace(/\}\s*<\/script>/, (end) => `${TILES}${end}`);
 }

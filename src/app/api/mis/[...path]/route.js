@@ -1,4 +1,4 @@
-import { withPortalCompanies, logoUrl } from '@/lib/misPortal';
+import { withPortalCompanies } from '@/lib/misPortal';
 import { misViewer, misFile, PRIVATE_HEADERS } from '@/lib/mis';
 
 export const dynamic = 'force-dynamic';
@@ -7,11 +7,6 @@ export const dynamic = 'force-dynamic';
 export async function GET(_request, { params }) {
   if (!await misViewer()) return new Response('Sign in required', { status: 401, headers: PRIVATE_HEADERS });
   const path = (await params).path.join('/');
-  const logo = path.match(/^logos\/([a-z0-9]+)\.png$/);
-  if (logo) {
-    const url = await logoUrl(logo[1]);
-    return url ? Response.redirect(new URL(url, _request.url), 302) : new Response('Not found', { status: 404 });
-  }
   let body = await misFile(`data/${path}`);
   if (body !== null && path === 'manifest.json') body = await withPortalCompanies(body);
   if (body === null) return new Response('Not found', { status: 404, headers: PRIVATE_HEADERS });
