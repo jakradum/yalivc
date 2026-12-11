@@ -1,12 +1,14 @@
 import { withPortalCompanies, logoUrl } from '@/lib/misPortal';
-import { misViewer, misFile, PRIVATE_HEADERS } from '@/lib/mis';
+import { misViewer, misFile, misListing, PRIVATE_HEADERS } from '@/lib/mis';
 
 export const dynamic = 'force-dynamic';
 
 // The dashboard's JSON: /api/mis/<file>.json → OneDrive <output folder>/data/<file>.json
 export async function GET(_request, { params }) {
-  if (!(await misViewer())) return new Response('Sign in required', { status: 401, headers: PRIVATE_HEADERS });
+  const viewer = await misViewer();
+  if (!viewer) return new Response('Sign in required', { status: 401, headers: PRIVATE_HEADERS });
   const path = (await params).path.join('/');
+  if (path === 'listing' && viewer === 'pranav@yali.vc') return Response.json(await misListing(), { headers: PRIVATE_HEADERS });
   const logo = path.match(/^logos\/([a-z0-9]+)\.png$/);
   if (logo) {
     const url = await logoUrl(logo[1]);

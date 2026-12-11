@@ -47,4 +47,14 @@ export async function misFile(path) {
   return res.text();
 }
 
+// TEMP diagnostic: names (not contents) of what the app sees in the two folders.
+export async function misListing() {
+  const kids = async (p) => {
+    const r = await graph(`${at(p)}/children?$select=name,folder,size&$top=200`);
+    if (!r.ok) return { status: r.status };
+    return (await r.json()).value.map((x) => (x.folder ? `${x.name}/ (${x.folder.childCount})` : x.name));
+  };
+  return { source: await kids(SOURCE), output: await kids(OUTPUT), outputData: await kids(`${OUTPUT}/data`) };
+}
+
 export const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };
