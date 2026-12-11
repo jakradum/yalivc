@@ -9,6 +9,7 @@ import { XIcon } from '@/app/components/icons/small-icons/x-icon';
 import { LinkedInIcon } from '@/app/components/icons/small-icons/linkedin-icon';
 import { WhatsAppIcon } from '@/app/components/icons/small-icons/whatsapp-icon';
 import { EmailIcon } from '@/app/components/icons/small-icons/email-icon';
+import PressBanner from './PressBanner';
 import styles from './page.module.css';
 
 export const revalidate = 60;
@@ -168,6 +169,8 @@ export default async function BlogPost({ params }) {
               <a href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`} className={styles.shareIcon} aria-label="Share via Email"><EmailIcon size={20} color="#830d35" /></a>
             </div>
           </div>
+
+          {post.contentType === 'press-release' && <PressBanner />}
         </article>
         <div className={styles.bottomCrumb}>
           <Breadcrumb />
