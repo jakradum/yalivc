@@ -1,9 +1,9 @@
 import styles from '../about-yali/about-styles.module.css';
-import HeaderFlex from '../components/icons/headerflex';
-import { NewsSVG } from '../components/icons/background svgs/newsSVG';
-import NewsSection from '../components/newssection';
+import HeaderFlex from '../../components/icons/headerflex';
+import { NewsSVG } from '../../components/icons/background svgs/newsSVG';
+import NewsSection from '../../components/newssection';
 import NewsComponent  from './newscomponent.js';
-import PressMailingList from '../components/PressMailingList';
+import PressMailingList from '../../components/PressMailingList';
 import PressReleasesSection from './PressReleasesSection';
 
 import { getNews, getPressReleases } from '@/lib/sanity-queries';

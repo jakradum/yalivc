@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import styles from './company-inner-comp.module.css';
 import Image from 'next/image';
-import { ExpandIcon } from '../components/icons/small-icons/expandIcon';
+import { ExpandIcon } from '../../components/icons/small-icons/expandIcon';
 
 function useWindowWidth() {
   const [width, setWidth] = useState(0);

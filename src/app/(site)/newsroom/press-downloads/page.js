@@ -1,5 +1,5 @@
 import styles from './press-downloads.module.css';
-import HeaderFlex from '../../components/icons/headerflex';
+import HeaderFlex from '../../../components/icons/headerflex';
 import { getCategories, getTeamMembers } from '@/lib/sanity-queries';
 import PressDownloadsClient from './PressDownloadsClient';
 

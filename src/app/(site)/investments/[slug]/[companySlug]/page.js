@@ -1,20 +1,31 @@
-import { getCompanyBySlug, getContentByCompany } from '@/lib/sanity-queries';
+import { getCompanies, getCompanyBySlug, getContentByCompany } from '@/lib/sanity-queries';
 import { urlFor } from '@/sanity/client';
 import { PortableText } from '@portabletext/react';
 import companyStyles from './company.module.css';
-import Button from '../../../components/button';
-import ExitedTag from '../../../components/exited-tag';
+import Button from '../../../../components/button';
+import ExitedTag from '../../../../components/exited-tag';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { DefenceVector } from '../../../components/icons/background svgs/category svgs/defence vector';
-import { GenericVector } from '../../../components/icons/background svgs/category svgs/generic vector';
-import { LifeSciencesVector } from '../../../components/icons/background svgs/category svgs/life sciennces vector';
-import { RoboticsVector } from '../../../components/icons/background svgs/category svgs/robotics vector';
-import { SemiconVector } from '../../../components/icons/background svgs/category svgs/semicon vector';
-import { ArtificialIntelligenceVector } from '../../../components/icons/background svgs/category svgs/artificial intelligence vector';
-import { AdvancedManufacturingVector } from '../../../components/icons/background svgs/category svgs/advanced manufacturing vector';
+import { DefenceVector } from '../../../../components/icons/background svgs/category svgs/defence vector';
+import { GenericVector } from '../../../../components/icons/background svgs/category svgs/generic vector';
+import { LifeSciencesVector } from '../../../../components/icons/background svgs/category svgs/life sciennces vector';
+import { RoboticsVector } from '../../../../components/icons/background svgs/category svgs/robotics vector';
+import { SemiconVector } from '../../../../components/icons/background svgs/category svgs/semicon vector';
+import { ArtificialIntelligenceVector } from '../../../../components/icons/background svgs/category svgs/artificial intelligence vector';
+import { AdvancedManufacturingVector } from '../../../../components/icons/background svgs/category svgs/advanced manufacturing vector';
 
 export const revalidate = 60;
+
+// Pre-build the company pages so they are served from the CDN, not run per request.
+export async function generateStaticParams() {
+  const companies = await getCompanies();
+  return companies
+    .filter((c) => c.enableCompanyPage && c.slug?.current && c.category?.slug)
+    .map((c) => ({
+      slug: c.category.slug?.current ?? c.category.slug,
+      companySlug: c.slug.current,
+    }));
+}
 
 const categoryVectorMap = {
   'artificial intelligence': ArtificialIntelligenceVector,

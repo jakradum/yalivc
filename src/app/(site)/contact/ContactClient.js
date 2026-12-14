@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import styles from './contact.module.css';
-import ApplicationForm from '../components/ApplicationForm';
+import ApplicationForm from '../../components/ApplicationForm';
 import { isFeatureEnabled } from '@/config/features';
 import { trackEvent } from '@/lib/analytics';
 

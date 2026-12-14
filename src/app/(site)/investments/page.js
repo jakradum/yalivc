@@ -1,15 +1,15 @@
 import React from 'react';
 import invStyles from './investments.module.css';
-import { InvestmentsGraphic } from '../components/icons/background svgs/investmentsGraphic';
+import { InvestmentsGraphic } from '../../components/icons/background svgs/investmentsGraphic';
 import { getCompanies } from '@/lib/sanity-queries';
 import { getSiteStats } from '@/lib/site-stats';
 import Image from 'next/image';
 import Link from 'next/link';
-import Button from '../components/button';
-import ExitedTag from '../components/exited-tag';
-import HeaderFlex from '../components/icons/headerflex';
-import { ViewfinderIcon } from '../components/icons/small-icons/viewfinder-icon';
-import separatorStyles from '../landing-page-styles/separator.module.css';
+import Button from '../../components/button';
+import ExitedTag from '../../components/exited-tag';
+import HeaderFlex from '../../components/icons/headerflex';
+import { ViewfinderIcon } from '../../components/icons/small-icons/viewfinder-icon';
+import separatorStyles from '../../landing-page-styles/separator.module.css';
 export const revalidate = 60;
 
 export const metadata = {

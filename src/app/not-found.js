@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './styles/not-found.module.css';
+import SiteChrome from './components/SiteChrome';
 
 export const metadata = {
   title: '404 — Yali Capital',
@@ -8,6 +9,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <div className={styles.page}>
       <div className={styles.graphic}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -27,5 +29,6 @@ export default function NotFound() {
         Go back to yali.vc
       </Link>
     </div>
+    </SiteChrome>
   );
 }

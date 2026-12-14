@@ -1,11 +1,5 @@
 import { DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './styles/globals.css';
-import { headers } from 'next/headers';
-import Navbar from './components/Navbar';
-import Footer from './components/footer';
-import Breadcrumb from './components/breadcrumb';
-import { GoogleAnalytics } from '@next/third-parties/google';
-import ProviderWrapper from './data/provider-wrapper';
 
 const inter = DM_Sans({
   subsets: ['latin'],
@@ -64,40 +58,17 @@ export const metadata = {
   },
 };
 
-export default async function RootLayout({ children }) {
-  const headersList = await headers();
-  const pathname = headersList.get('x-pathname') || '';
-  const isPortalRoute = pathname.startsWith('/partners');
-  const isDataroomRoute = pathname.startsWith('/dataroom');
-  const isTeamRoute = pathname.startsWith('/team');
-  // Note: /pitch/scheduler deliberately uses the normal site chrome (Navbar,
-  // Breadcrumb, Footer) — a page that looks like a native part of the site reads
-  // as more trustworthy to a founder clicking an emailed link than a bare,
-  // unbranded auth screen would. Non-discoverability is handled via robots.txt
-  // + noindex metadata (see src/app/pitch/scheduler/layout.js), not by hiding chrome.
-
+// The root layout must not read request headers: doing so makes every page on the
+// site render on demand and ignore its `revalidate` setting. The yali.vc chrome
+// lives in (site)/layout.js; the portal, data room and team layouts mark
+// themselves with data-subdomain (see globals.css).
+export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className={`${inter.className}${(isPortalRoute || isDataroomRoute || isTeamRoute) ? ' subdomain-body' : ''}`}>
-        {(isPortalRoute || isDataroomRoute || isTeamRoute) ? (
-          children
-        ) : (
-          <>
-            <a href="#main-content" className="skip-link">Skip to main content</a>
-            <Navbar />
-            <div className="page-wrapper">
-              <ProviderWrapper>
-                <main id="main-content"><Breadcrumb />{children}</main>
-              </ProviderWrapper>
-              <Footer />
-            </div>
-            <GoogleAnalytics gaId="G-7F0015CFY2" />
-          </>
-        )}
-      </body>
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }

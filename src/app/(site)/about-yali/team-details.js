@@ -4,9 +4,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import styles from './detail-styles.module.css';
 import Image from 'next/image';
-import imageLoader from '../../../image-loader';
-import { Graphicfg } from '../components/icons/background svgs/graphicfg';
-import Button from '../components/button';
+import imageLoader from '../../../../image-loader';
+import { Graphicfg } from '../../components/icons/background svgs/graphicfg';
+import Button from '../../components/button';
 import { trackEvent } from '@/lib/analytics';
 
 const BIO_CHAR_LIMIT = 900;

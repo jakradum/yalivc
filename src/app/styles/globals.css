@@ -85,7 +85,7 @@ body {
   background-color: #efefef;
 }
 
-body.subdomain-body {
+body:has([data-subdomain]) {
   padding: 0;
 }
 
@@ -103,7 +103,7 @@ body.subdomain-body {
   body {
     padding-top: 3.5rem;
   }
-  body.subdomain-body {
+  body:has([data-subdomain]) {
     padding-top: 0;
   }
 }
@@ -128,19 +128,19 @@ nav, .nav-item {
 
 /* Force Inter on main-site body text — scoped to main site only so subdomain portals
    can set their own fonts via inline styles or CSS modules without !important fights. */
-body:not(.subdomain-body) p,
-body:not(.subdomain-body) span,
-body:not(.subdomain-body) div:not([class*="header"]):not([class*="title"]) {
+body:not(:has([data-subdomain])) p,
+body:not(:has([data-subdomain])) span,
+body:not(:has([data-subdomain])) div:not([class*="header"]):not([class*="title"]) {
   font-family: var(--font-inter) !important;
 }
 
-body:not(.subdomain-body) button,
-body:not(.subdomain-body) input,
-body:not(.subdomain-body) textarea {
+body:not(:has([data-subdomain])) button,
+body:not(:has([data-subdomain])) input,
+body:not(:has([data-subdomain])) textarea {
   font-family: var(--font-inter) !important;
 }
 
-body:not(.subdomain-body) a {
+body:not(:has([data-subdomain])) a {
   font-family: var(--font-inter) !important;
 }
 

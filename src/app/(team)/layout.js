@@ -4,5 +4,5 @@ export const metadata = {
 };
 
 export default function TeamLayout({ children }) {
-  return <>{children}</>;
+  return <div data-subdomain style={{ display: 'contents' }}>{children}</div>;
 }

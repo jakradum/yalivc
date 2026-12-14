@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useMemo } from 'react';
 import styles from './newscomponent.module.css';
-import fallbackData from '../data/news.json';
+import fallbackData from '../../data/news.json';
 import { trackEvent } from '@/lib/analytics';
 
 const normalizeUrl = (url) => {

@@ -11,12 +11,12 @@ export const metadata = {
 
 export default function PortalLayout({ children }) {
   return (
-    <>
+    <div data-subdomain style={{ display: 'contents' }}>
       <Suspense fallback={null}>
         <NavigationLoader />
       </Suspense>
       <ActivityTracker />
       {children}
-    </>
+    </div>
   );
 }

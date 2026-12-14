@@ -88,7 +88,7 @@ export default async function sitemap() {
     companyPages = companies
       .filter(c => c.enableCompanyPage && c.slug?.current && c.category?.slug)
       .map((c) => ({
-        url: `${baseUrl}/investments/${c.category.slug}/${c.slug.current}/`,
+        url: `${baseUrl}/investments/${c.category.slug?.current ?? c.category.slug}/${c.slug.current}/`,
         lastModified: new Date(),
         changeFrequency: 'monthly',
         priority: 0.7,

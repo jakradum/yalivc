@@ -4,8 +4,8 @@ import teamStyles from './team-profile.module.css';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import QuoteMarks from '../../components/icons/background svgs/quotemarks';
-import JsonLd from '../../components/JsonLd';
+import QuoteMarks from '../../../components/icons/background svgs/quotemarks';
+import JsonLd from '../../../components/JsonLd';
 
 export const revalidate = 60;
 

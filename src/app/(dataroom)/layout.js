@@ -19,7 +19,7 @@ export const metadata = {
 
 export default function DataroomLayout({ children }) {
   return (
-    <div data-dataroom className={jetbrainsMono.className}>
+    <div data-dataroom data-subdomain className={jetbrainsMono.className}>
       {children}
       <div style={{ position: 'relative', zIndex: 45 }}>
         <Footer />

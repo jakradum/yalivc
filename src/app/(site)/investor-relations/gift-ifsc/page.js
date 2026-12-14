@@ -1,7 +1,7 @@
 import styles from './gift-ifsc.module.css';
 import { getInvestorRelationsDocs } from '@/lib/sanity-queries';
-import { ViewfinderIcon } from '../../components/icons/small-icons/viewfinder-icon';
-import { Gridsvg } from '../../components/icons/background svgs/gridsvg';
+import { ViewfinderIcon } from '../../../components/icons/small-icons/viewfinder-icon';
+import { Gridsvg } from '../../../components/icons/background svgs/gridsvg';
 
 // The GIFT IFSC disclosures page that IFSCA requires of every Fund Management Entity
 // (circular IFSCA-SOF/2/2026, 26 Aug 2026). Content comes from Compliance (Ajay Soni).
