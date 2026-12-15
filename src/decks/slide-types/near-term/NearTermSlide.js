@@ -20,11 +20,11 @@ export function NearTermSlide({ heading, items = [], totalLabel = 'Combined' }) 
             </div>
           ))}
         </div>
-        <div style={{ border: 'var(--deck-border)', background: 'var(--deck-color-crimson)', padding: '28px 32px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minWidth: 200, alignSelf: 'stretch', boxSizing: 'border-box' }}>
+        {items.length > 1 && <div style={{ border: 'var(--deck-border)', background: 'var(--deck-color-crimson)', padding: '28px 32px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minWidth: 200, alignSelf: 'stretch', boxSizing: 'border-box' }}>
           <div style={{ fontFamily: 'var(--deck-font-mono)', fontSize: 9, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(235,222,132,0.75)', marginBottom: 14, textAlign: 'center' }}>{totalLabel}</div>
           <div style={{ fontFamily: 'var(--deck-font-mono)', fontSize: 36, fontWeight: 700, color: 'var(--deck-color-gold)', lineHeight: 1, textAlign: 'center' }}>₹{total}</div>
           <div style={{ fontFamily: 'var(--deck-font-mono)', fontSize: 14, fontWeight: 700, color: 'var(--deck-color-gold)', marginTop: 4, textAlign: 'center' }}>Crore</div>
-        </div>
+        </div>}
       </div>
     </div>
   );

@@ -2,13 +2,11 @@
 // pie (centre 230,270, R 165, largest slice first, clockwise from 12
 // o'clock) and a ruled legend. The legacy paths and percentages were
 // hand-computed; here they're computed from the slices (amount invested per
-// sector), so the pie tracks Sanity. Same palette and label rules: names
-// sit inside slices of 15% or more, in white on dark slices.
+// sector), so the pie tracks Sanity. Same palette; nothing is labelled
+// inside the pie, the legend carries every name and figure.
 const CX = 230;
 const CY = 270;
 const R = 165;
-const SHORT = { 'Aerospace & Surveillance': ['Aerospace', '& Surv.'], 'Artificial Intelligence': ['AI'], 'Life Sciences': ['Life Sci'], 'Fabless Semiconductor': ['Fabless'] };
-const DARK = new Set(['#830d35', '#bb3e68', '#d65d85']);
 
 const pt = (deg, r = R) => {
   const rad = (deg * Math.PI) / 180;
@@ -39,17 +37,6 @@ export function SectorPieSlide({ heading, slices = [] }) {
           {arcs.map((a) => (
             <Slice key={a.label} {...a} />
           ))}
-          {arcs
-            .filter((a) => parseFloat(a.percent) >= 15)
-            .map((a) => {
-              const [x, y] = pt((a.start + a.end) / 2, 95);
-              const lines = SHORT[a.label] || [a.label];
-              return lines.map((t, i) => (
-                <text key={`${a.label}-${i}`} x={x.toFixed(0)} y={(y + 4 + (i - (lines.length - 1) / 2) * 13).toFixed(0)} textAnchor="middle" fontSize={10} fontWeight={700} fill={DARK.has(a.color) ? '#fff' : '#830d35'}>
-                  {t}
-                </text>
-              ));
-            })}
         </svg>
       </div>
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', paddingLeft: 32 }}>

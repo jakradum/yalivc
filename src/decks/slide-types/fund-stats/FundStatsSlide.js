@@ -4,7 +4,8 @@
 // With `columns` (e.g. ["As of Sep '26", "Current (post exits)"]) each row
 // carries `values` instead of `value`, one per column, under a column header
 // row. A row with `group: true` is a bold label with no values; `indent: true`
-// rows sit under it (Sunil's snapshot splits active vs fully exited this way).
+// rows sit under it. A row with `span` has one value across all columns (the
+// company count, which is always the current one, never an as-of figure).
 // A later-column value that differs from the first column's gets a solid gold
 // marker behind it (bold ink on top), so readers see at a glance what moved;
 // crimson was ruled out because the headers already use it. The 48px bottom
@@ -38,6 +39,9 @@ export function FundStatsSlide({ heading, unit, columns, rows = [] }) {
             <span style={{ flex: 1, paddingLeft: r.indent ? 20 : 0, fontWeight: r.group ? 700 : 400 }}>{r.label}</span>
             {r.group
               ? null
+              : r.span ? (
+                <span style={{ width: COL_W * (columns?.length || 1), textAlign: 'right', paddingRight: 6, boxSizing: 'border-box' }}>{r.span}</span>
+              )
               : cells(r).map((v, j) => (
                   <span key={j} style={columns ? { width: COL_W, textAlign: 'right', paddingRight: 6, boxSizing: 'border-box' } : undefined}>
                     {columns && j > 0 && v !== r.values[0] ? <Changed>{v}</Changed> : v}

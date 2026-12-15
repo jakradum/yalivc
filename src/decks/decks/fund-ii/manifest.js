@@ -27,7 +27,7 @@ export const fundIIDeck = {
     { id: 'inbound-dealflow', type: 'dealflow', build: (d) => d.dealflow },
     { id: 'portfolio-support', type: 'portfolio-support', build: (d) => d.portfolioSupport },
 
-    { id: 'fund-i-divider', type: 'section-divider', section: 'Fund I', build: () => ({ heading: 'Fund I', sub: 'Performance · Last updated: June 2026', pattern: 4 }) },
+    { id: 'fund-i-divider', type: 'section-divider', section: 'Fund I', build: () => ({ heading: 'Fund I', sub: 'Performance · Last updated: December 2026', pattern: 4 }) },
     { id: 'fund-i-dealflow', type: 'dealflow-summary', build: (d) => d.fundIDealflow },
     { id: 'fund-i-stats', type: 'fund-stats', build: (d) => d.fundIStats },
     { id: 'fund-i-sectors', type: 'sector-pie', build: (d) => d.fundISectors },
@@ -57,14 +57,14 @@ export const fundIIDeck = {
     { id: 'closing', type: 'closing', build: (d) => d.closing },
 
     { id: 'appendix-divider', type: 'section-divider', section: 'Portfolio', build: () => ({ heading: 'Port-\nfolio', sub: 'Fund I · Company detail', pattern: 6 }) },
-    // Three companies per slide (Fund I is at nine). A page whose slice is
-    // empty returns null and is skipped.
-    ...[0, 1, 2].map((i) => ({
+    // 3 + 3 + 4 (Fund I is at ten): no company sits alone on a slide. An
+    // eleventh needs these slices redrawn.
+    ...[[0, 3], [3, 6], [6]].map(([from, to], i) => ({
       id: i ? `appendix-portfolio-${i + 1}` : 'appendix-portfolio',
       type: 'portfolio-grid',
       build: (d) => {
-        const companies = d.appendixPortfolio.companies.slice(i * 3, i * 3 + 3);
-        return companies.length ? { companies } : null;
+        const companies = d.appendixPortfolio.companies.slice(from, to);
+        return companies.length ? { companies, columns: companies.length > 3 ? 4 : 3 } : null;
       },
     })),
     { id: 'end-logomark', type: 'logomark', build: () => ({}) },
