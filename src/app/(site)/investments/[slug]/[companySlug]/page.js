@@ -15,6 +15,8 @@ import { ArtificialIntelligenceVector } from '../../../../components/icons/backg
 import { AdvancedManufacturingVector } from '../../../../components/icons/background svgs/category svgs/advanced manufacturing vector';
 
 export const revalidate = 60;
+// Unknown slugs get the shared cached 404 instead of a per-request render (stops scanners costing function runs).
+export const dynamicParams = false;
 
 // Pre-build the company pages so they are served from the CDN, not run per request.
 export async function generateStaticParams() {

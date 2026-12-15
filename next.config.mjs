@@ -3,6 +3,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/blog', destination: '/newsroom', permanent: false },
+      // Sector URLs have no page of their own; redirect at the edge so no function runs.
+      { source: '/investments/:slug', destination: '/investments', permanent: false },
     ];
   },
   // The leave form and admin dashboard are HTML files read at request time by

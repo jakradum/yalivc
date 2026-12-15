@@ -8,6 +8,8 @@ import QuoteMarks from '../../../components/icons/background svgs/quotemarks';
 import JsonLd from '../../../components/JsonLd';
 
 export const revalidate = 60;
+// Unknown slugs get the shared cached 404 instead of a per-request render (stops scanners costing function runs).
+export const dynamicParams = false;
 
 function formatCardName(fullName) {
   if (!fullName) return '';
