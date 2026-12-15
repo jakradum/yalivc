@@ -300,19 +300,26 @@ export const LEAVE_SKELETON_SCRIPT = `<script>
   var emp = document.getElementById('emp');
   if (emp) emp.parentNode.insertBefore(skel, emp.nextSibling);
 
-  // Placeholder only until a name is picked: hidden while the form or the
-  // confirmation (#done) is showing. It used to key off the form alone, so the
-  // shimmer came back over the confirmation after every submission.
+  // The placeholder stands in ONLY while the employee list is loading. Once that is
+  // done (the form sets window.__LEAVE_READY) it is removed for good: it must not
+  // come back over an empty page, a name that is not picked yet, or after a booking
+  // (the confirmation screen is all that shows). A time limit stops it hanging.
   var panel = document.getElementById('panel');
   var done = document.getElementById('done');
+  var finished = false;
+  function finish() { finished = true; skel.style.display = 'none'; }
   function sync() {
+    if (finished) return;
     var formOpen = panel && panel.style.display !== 'none';
     var doneOpen = done && done.style.display !== 'none';
-    skel.style.display = formOpen || doneOpen ? 'none' : 'block';
+    if (window.__LEAVE_READY || formOpen || doneOpen) finish();
   }
+  window.addEventListener('leave-ready', finish);
   [panel, done].forEach(function(el) {
     if (el) new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['style'] });
   });
+  setTimeout(finish, 8000);
+  sync();
 })();
 <\/script>`;
 

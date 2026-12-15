@@ -32,6 +32,17 @@
   .note{ font-size:13px; min-height:18px; margin:0.75rem 0 1rem; }
   .banner{ padding:1rem; border-radius:2px; margin-bottom:1rem; font-size:13px; }
   .mut{ font-size:12px; color:var(--grey); margin-top:6px; }
+  .wfh-add{ display:flex; gap:8px; }
+  .wfh-add input{ flex:1; min-width:0; }
+  .btn-line{ background:#fff; color:#363636; border:1px solid #363636; border-radius:0; padding:9px 16px; font-size:14px; font-weight:bold; cursor:pointer; white-space:nowrap; }
+  .btn-line:hover{ border-color:#830d35; color:#830d35; }
+  .wfh-range{ margin:12px 0 0; font-size:13px; }
+  .wfh-range summary{ cursor:pointer; color:var(--grey); padding:4px 0; }
+  .wfh-range .btn-line{ margin-top:10px; }
+  #wfh-list{ margin-top:14px; border-top:1px solid #d9d9d9; }
+  .wfh-item{ display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid #d9d9d9; font-size:14px; }
+  .wfh-item .d{ flex:1; color:#363636; }
+  .wfh-item .p{ font-size:13px; color:var(--grey); }
 </style>
 </head>
 <body>
@@ -75,13 +86,24 @@
 
       <!-- WFH -->
       <div id="form-wfh" style="display:none;">
-        <label>WFH date</label>
-        <input type="date" id="wfh-date" />
+        <label for="wfh-date">WFH date</label>
+        <div class="wfh-add">
+          <input type="date" id="wfh-date" />
+          <button type="button" class="btn-line" id="wfh-add">Add day</button>
+        </div>
+        <details class="wfh-range">
+          <summary>Add a range of days</summary>
+          <div class="row">
+            <div><label for="wfh-from">From</label><input type="date" id="wfh-from" /></div>
+            <div><label for="wfh-to">To</label><input type="date" id="wfh-to" /></div>
+          </div>
+          <button type="button" class="btn-line" id="wfh-add-range">Add the weekdays in this range</button>
+        </details>
+        <div id="wfh-list"></div>
         <div class="note" id="note-wfh"></div>
-        <button class="btn" id="submit-wfh">Log WFH day</button>
-        <div class="mut" id="wfh-hint"></div>
+        <button class="btn" id="submit-wfh">Log WFH days</button>
+        <div class="mut" id="wfh-hint">Add as many days as you need. Each is saved as its own day. Weekends and public holidays are skipped.</div>
       </div>
-
       <!-- WEEKEND OFF (six-day workers only) -->
       <div id="form-weekend" style="display:none;">
         <label>Weekend day off</label>
@@ -108,7 +130,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, getDocs, doc, getDoc, runTransaction, addDoc, serverTimestamp, query, where }
+import { getFirestore, collection, getDocs, doc, getDoc, runTransaction, addDoc, writeBatch, serverTimestamp, query, where }
   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -146,6 +168,8 @@ const WEEKDAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
     const h = await getDoc(doc(db,"config",`holidays-${yr}`));
     if(h.exists() && Array.isArray(h.data().dates)) holidays = new Set(h.data().dates);
   }catch(e){ /* no holiday doc yet - weekends-only counting */ }
+  // Loading is over: the placeholder (added by the /leave route) must never come back.
+  window.__LEAVE_READY = true; window.dispatchEvent(new Event("leave-ready"));
 })();
 
 const iso = d => d.toISOString().slice(0,10);
@@ -182,7 +206,7 @@ $("emp").addEventListener("change", ()=>{
   const e = employees.find(x=>x.id===$("emp").value);
   if(!e){ $("panel").style.display="none"; current=null; return; }
   current={...e}; $("panel").style.display="block"; refresh();
-  $("from").value=""; $("to").value=""; $("wfh-date").value=""; $("weekend-date").value="";
+  $("from").value=""; $("to").value=""; $("wfh-date").value=""; $("weekend-date").value=""; wfhDates=[]; renderWfh();
   $("note-leave").textContent=""; $("note-wfh").textContent=""; $("note-weekend").textContent="";
   // Weekend-off tab only for six-day workers
   $("tab-weekend").style.display = current.sixDayWeek ? "block" : "none";
@@ -269,31 +293,80 @@ function isOffPattern(dateStr, pattern){
   if(pattern==="investment") return [2,4,5].includes(wd);   // Tue/Thu/Fri
   return [1,2,3,4,5].includes(wd);                          // operations: any weekday
 }
-$("wfh-date").addEventListener("change", ()=>{
-  const v=$("wfh-date").value, n=$("note-wfh"); if(!v){ n.textContent=""; return; }
-  const wd=new Date(v+"T00:00").getDay();
-  if(wd===0||wd===6){ n.style.color="var(--tx-warn)"; n.textContent="That's a weekend - no need to log WFH."; return; }
-  const off=isOffPattern(v, current.wfhPattern);
-  if(off){ n.style.color="var(--tx-warn)"; n.textContent=`${WEEKDAY[wd]} is outside your usual WFH pattern - this will be logged as off-pattern for visibility.`; }
-  else { n.style.color="var(--tx-succ)"; n.textContent=`${WEEKDAY[wd]} is a normal WFH day for you. Logging anyway is fine.`; }
+// One or many days. Each day is saved as its own wfhLog entry, so the dashboard and
+// the digest keep working unchanged.
+let wfhDates = [];   // sorted, unique ISO dates picked so far
+const WFH_MAX = 31;
+const isWeekendDate = v => { const wd=new Date(v+"T00:00").getDay(); return wd===0||wd===6; };
+function wfhNote(msg, tone){ const n=$("note-wfh"); n.style.color = tone ? `var(--${tone})` : ""; n.textContent = msg; }
+function renderWfh(){
+  const off = wfhDates.filter(v=>isOffPattern(v,current&&current.wfhPattern));
+  $("wfh-list").innerHTML = wfhDates.map(v=>`<div class="wfh-item"><span class="d">${longDate(v)}</span><span class="p">${off.includes(v)?"Outside your usual days":"Usual day"}</span><button type="button" class="btn-line" data-rm="${v}">Remove</button></div>`).join("");
+  const n = wfhDates.length;
+  $("submit-wfh").textContent = n ? `Log ${n} WFH day${n===1?"":"s"}` : "Log WFH days";
+}
+function addWfhDates(list){
+  let weekend=0, holiday=0, dup=0, over=0;
+  for(const v of list){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) continue;
+    if(isWeekendDate(v)){ weekend++; continue; }
+    if(holidays.has(v)){ holiday++; continue; }
+    if(wfhDates.includes(v)){ dup++; continue; }
+    if(wfhDates.length>=WFH_MAX){ over++; continue; }
+    wfhDates.push(v);
+  }
+  wfhDates.sort(); renderWfh();
+  const bits=[];
+  if(weekend) bits.push(`${weekend} weekend day${weekend===1?"":"s"} skipped`);
+  if(holiday) bits.push(`${holiday} public holiday${holiday===1?"":"s"} skipped`);
+  if(dup) bits.push(`${dup} already in your list`);
+  if(over) bits.push(`only ${WFH_MAX} days can be logged at once`);
+  const off = wfhDates.filter(v=>isOffPattern(v,current.wfhPattern)).length;
+  if(bits.length) wfhNote(bits.join(". ")+".", "tx-warn");
+  else if(off) wfhNote(`${off} of ${wfhDates.length} day${wfhDates.length===1?" is":"s are"} outside your usual WFH pattern and will be logged as off-pattern for visibility.`, "tx-warn");
+  else wfhNote("", "");
+}
+$("wfh-add").addEventListener("click", ()=>{
+  const v=$("wfh-date").value; if(!v){ wfhNote("Pick a date first.", "tx-danger"); return; }
+  addWfhDates([v]); $("wfh-date").value="";
+});
+$("wfh-add-range").addEventListener("click", ()=>{
+  const a=$("wfh-from").value, b=$("wfh-to").value;
+  if(!a||!b||b<a){ wfhNote("Pick a valid From and To.", "tx-danger"); return; }
+  const list=[]; const d=new Date(a+"T00:00"), end=new Date(b+"T00:00");
+  for(; d<=end && list.length<93; d.setDate(d.getDate()+1)) list.push(iso(new Date(d.getTime()-d.getTimezoneOffset()*60000)));
+  addWfhDates(list); $("wfh-from").value=""; $("wfh-to").value="";
+});
+$("wfh-list").addEventListener("click", e=>{
+  const v=e.target && e.target.getAttribute && e.target.getAttribute("data-rm"); if(!v) return;
+  wfhDates = wfhDates.filter(x=>x!==v); renderWfh(); wfhNote("", "");
 });
 $("submit-wfh").addEventListener("click", async ()=>{
-  const v=$("wfh-date").value;
-  if(!v){ $("note-wfh").style.color="var(--tx-danger)"; $("note-wfh").textContent="Pick a date."; return; }
-  const wd=new Date(v+"T00:00").getDay();
-  if(wd===0||wd===6){ $("note-wfh").style.color="var(--tx-danger)"; $("note-wfh").textContent="Weekends can't be logged as WFH."; return; }
+  if(!wfhDates.length){ wfhNote("Add at least one date.", "tx-danger"); return; }
   $("submit-wfh").disabled=true;
+  let dates=[...wfhDates], skipped=[];
+  try{   // do not log a day twice
+    const snap = await getDocs(query(collection(db,"wfhLog"), where("name","==",current.name)));
+    const have = new Set(snap.docs.map(d=>d.data().date));
+    skipped = dates.filter(x=>have.has(x)); dates = dates.filter(x=>!have.has(x));
+  }catch(e){ /* check unavailable: log anyway */ }
+  if(!dates.length){ wfhNote("Those days are already logged.", "tx-warn"); $("submit-wfh").disabled=false; return; }
   try{
-    await addDoc(collection(db,"wfhLog"), {
-      name:current.name, department:current.department, date:v, weekday:WEEKDAY[wd],
-      offPattern:isOffPattern(v,current.wfhPattern), status:"logged",
-      year:parseInt(String(v).slice(0,4),10)||null, createdAt:serverTimestamp()
+    const batch = writeBatch(db);
+    dates.forEach(v=>{
+      const wd=new Date(v+"T00:00").getDay();
+      batch.set(doc(collection(db,"wfhLog")), {
+        name:current.name, department:current.department, date:v, weekday:WEEKDAY[wd],
+        offPattern:isOffPattern(v,current.wfhPattern), status:"logged",
+        year:parseInt(String(v).slice(0,4),10)||null, createdAt:serverTimestamp()
+      });
     });
-    notify({kind:"wfh",date:v,offPattern:isOffPattern(v,current.wfhPattern)});
-    showConfirm({kind:"wfh",date:v,offPattern:isOffPattern(v,current.wfhPattern)});
-  }catch(err){ $("note-wfh").style.color="var(--tx-danger)"; $("note-wfh").textContent="Couldn't log. Try again."; $("submit-wfh").disabled=false; }
+    await batch.commit();
+    const offDates = dates.filter(v=>isOffPattern(v,current.wfhPattern));
+    notify({kind:"wfh", date:dates[0], dates, offDates, offPattern:offDates.length>0});
+    showConfirm({kind:"wfh", dates, offDates, skipped});
+  }catch(err){ wfhNote("Couldn't log. Try again.", "tx-danger"); $("submit-wfh").disabled=false; }
 });
-
 // ---- WEEKEND OFF (six-day workers) ----
 // Identify the Mon-Sun week a date belongs to, as a stable "YYYY-Www" key.
 function weekKey(dateStr){
@@ -366,8 +439,14 @@ function longDate(s){ const [y,m,d]=String(s).split("-").map(Number); return `${
 const plural=(n,w)=>`${String(n).replace("-","\u2212")} ${w}${n===1||n===-1?"":"s"}`;
 function confirmContent(req){
   const first=String(current.name||"").split(" ")[0]||"there";
-  if(req.kind==="wfh") return { headline:"WFH logged", intro:`Hi ${first}, your work-from-home day has been logged.`,
-    rows:[["Date",longDate(req.date)],["Pattern",req.offPattern?"Outside your usual WFH days (logged for visibility)":"A usual WFH day for you"]], note:null };
+  if(req.kind==="wfh"){
+    const ds=req.dates||[req.date], off=new Set(req.offDates||(req.offPattern?[req.date]:[]));
+    const skipNote=(req.skipped&&req.skipped.length)?`Already logged earlier and skipped: ${req.skipped.map(longDate).join(", ")}.`:null;
+    if(ds.length===1) return { headline:"WFH logged", intro:`Hi ${first}, your work-from-home day has been logged.`,
+      rows:[["Date",longDate(ds[0])],["Pattern",off.has(ds[0])?"Outside your usual WFH days (logged for visibility)":"A usual WFH day for you"]], note:skipNote };
+    return { headline:"WFH logged", intro:`Hi ${first}, your ${ds.length} work-from-home days have been logged.`,
+      rows:ds.map((d,i)=>[i===0?"Dates":"",longDate(d)+(off.has(d)?" (outside your usual WFH days)":"")]), note:skipNote };
+  }
   if(req.kind==="weekend") return { headline:"Weekend off logged", intro:`Hi ${first}, your weekend day off has been recorded.`,
     rows:[["Date",longDate(req.date)],["Counts as","Your regular weekend day (no leave used)"]], note:null };
   const label=req.type==="medical"?"Sick / casual leave":"Paid leave";
@@ -389,9 +468,11 @@ function showConfirm(req){
   $("done-note").textContent=c.note||""; $("done-note").style.display=c.note?"block":"none";
 }
 $("reset").addEventListener("click", ()=>{
-  $("done").style.display="none"; $("emp").value=""; $("panel").style.display="none"; current=null;
+  $("done").style.display="none"; $("emp").value=""; $("panel").style.display="none"; current=null; wfhDates=[];
   $("submit-leave").disabled=false; $("submit-wfh").disabled=false; $("submit-weekend").disabled=false;
   $("tab-leave").click();
+  // One allowed name: go straight back to the form, never to an empty page.
+  if(employees.length===1){ $("emp").value=employees[0].id; $("emp").dispatchEvent(new Event("change")); }
 });
 </script>
 </body>

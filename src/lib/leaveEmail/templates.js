@@ -21,6 +21,17 @@ const plural = (n, w) => `${String(n).replace('-', '\u2212')} ${w}${n === 1 || n
 // req: { kind: 'leave'|'wfh'|'weekend', name, type?: 'paid'|'medical', from?, to?, days?, status?, remaining?, left?, date?, offPattern? }
 export function buildContent(req) {
   const first = String(req.name || '').split(' ')[0] || 'there';
+  if (req.kind === 'wfh' && Array.isArray(req.dates) && req.dates.length > 1) {
+    const off = new Set(req.offDates || []);
+    return {
+      subject: `WFH logged for ${req.dates.length} days`,
+      eyebrow: 'Work from home',
+      headline: 'WFH logged',
+      intro: `Hi ${first}, your ${req.dates.length} work-from-home days have been logged.`,
+      rows: req.dates.map((d, i) => [i === 0 ? 'Dates' : '', fmtDate(d) + (off.has(d) ? ' (outside your usual WFH days)' : '')]),
+      note: null,
+    };
+  }
   if (req.kind === 'wfh') {
     return {
       subject: `WFH logged for ${fmtDate(req.date)}`,

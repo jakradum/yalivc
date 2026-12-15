@@ -23,9 +23,19 @@ export function planEmails(body) {
     req.remaining = int(body.remaining, -365, 365);
     if (!req.days) return { error: 'Bad day count.' };
   } else if (kind === 'wfh' || kind === 'weekend') {
-    if (!ISO.test(body.date)) return { error: 'Bad date.' };
-    req.date = body.date;
-    req.offPattern = body.offPattern === true;
+    if (kind === 'wfh' && Array.isArray(body.dates)) {
+      // Several WFH days in one go (at most 31, each a valid ISO date, no repeats).
+      const dates = [...new Set(body.dates)].sort();
+      if (!dates.length || dates.length > 31 || !dates.every((d) => typeof d === 'string' && ISO.test(d))) return { error: 'Bad dates.' };
+      req.dates = dates;
+      req.date = dates[0];
+      req.offDates = (Array.isArray(body.offDates) ? body.offDates : []).filter((d) => dates.includes(d));
+      req.offPattern = req.offDates.length > 0;
+    } else {
+      if (!ISO.test(body.date)) return { error: 'Bad date.' };
+      req.date = body.date;
+      req.offPattern = body.offPattern === true;
+    }
   } else {
     return { error: 'Unknown request kind.' };
   }

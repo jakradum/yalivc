@@ -42,7 +42,7 @@ export async function POST(request) {
     }
   }
 
-  const key = JSON.stringify([body.name, body.kind, body.from, body.to, body.date]);
+  const key = JSON.stringify([body.name, body.kind, body.from, body.to, body.date, body.dates]);
   const now = Date.now();
   for (const [k, t] of recent) if (now - t > WINDOW_MS) recent.delete(k);
   if (recent.has(key)) return NextResponse.json({ sent: 0, duplicate: true });
