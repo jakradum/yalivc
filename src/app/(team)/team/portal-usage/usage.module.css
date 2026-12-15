@@ -1,0 +1,7 @@
+/* The Bars chart on team.yali.vc/portal-usage (server-rendered SVG). Colours are
+   set per theme in dashboard.module.css (.chartBox). */
+.chart { display: block; width: 100%; height: auto; }
+.grid { stroke: #e4e0da; stroke-width: 1; }
+.axis { font-size: 10px; fill: #6b6b6b; }
+.bar { fill: #5f7182; }
+.hit { fill: transparent; }
