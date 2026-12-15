@@ -7,7 +7,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "kit-lint": "node scripts/kit-lint.mjs",
+    "prebuild": "node scripts/kit-lint.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.110.0",

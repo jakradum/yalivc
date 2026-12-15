@@ -1,0 +1,200 @@
+/* Yali design kit v0.3. Decided by Pranav in the Dec 2026 component review.
+   OUT OF SCOPE, never restyle: the public site top nav, mobile menu and footer (designer's 2024 design). Photo cards keep their existing look.
+   Patterns are NOT part of the kit: the main site repo already holds them and rotates through them (keep on separator slides and covers). */
+@font-face{font-family:'Inter';src:url(fonts/Inter-400.ttf);font-weight:400}
+@font-face{font-family:'Inter';src:url(fonts/Inter-700.ttf);font-weight:700}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/JetBrainsMono-400.ttf);font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/JetBrainsMono-700.ttf);font-weight:700}
+
+:root{
+  --y-crimson:#830d35; --y-ink:#363636; --y-gold:#ebde84; --y-ground:#eeeceb; --y-paper:#fff; --y-onred:#efefef;
+  --y-grey:#8a8682; --y-rule:#cfcbc7; --y-blue:#5f8796;
+  --y-mono:'JetBrains Mono',monospace; --y-body:'Inter',sans-serif;
+}
+.y-app,.y-app *{box-sizing:border-box}
+.y-app{background:var(--y-ground);color:var(--y-ink);font:14px/1.55 var(--y-body);margin:0}
+/* Rules: no gradients, no radius, no shadows, no focus glow, no icons beyond the arrows below. Gold is a highlight, never text. */
+
+/* Type */
+.y-d1,.y-d2,.y-d3{font-family:var(--y-mono);font-weight:700;margin:0 0 8px;color:var(--y-ink)}
+.y-d1{font-size:30px;letter-spacing:.02em}.y-d2{font-size:22px}.y-d3{font-size:14px;margin:0}
+.y-body{font-size:14px;margin:6px 0}.y-small{font-size:12px}
+.y-num{font-family:var(--y-mono);font-size:14px}.y-sub{font:11px var(--y-mono);color:var(--y-grey);display:block}
+.y-mark{background:var(--y-gold);padding:1px 4px}
+.y-on-red{background:var(--y-crimson);color:var(--y-onred)}.y-on-red .y-d1,.y-on-red .y-d2,.y-on-red .y-d3{color:var(--y-onred)}
+
+/* Page frame. Web: .y-top only. Documents/PDF: add .y-foot with .y-pageno */
+.y-top{display:flex;gap:12px;align-items:center;padding:12px 24px;font:10px var(--y-mono)}
+.y-top i{flex:1;height:1px;background:var(--y-ink)}
+.y-foot{display:flex;justify-content:space-between;padding:10px 24px;font:10px var(--y-mono)}
+.y-pageno{position:relative;padding:6px 12px}
+.y-pageno:before,.y-pageno:after{content:"";position:absolute;width:8px;height:8px;border:solid var(--y-ink)}
+.y-pageno:before{left:0;top:0;border-width:1px 0 0 1px}.y-pageno:after{right:0;bottom:0;border-width:0 1px 1px 0}
+
+/* Buttons and links: Inter labels, 1px ink frame, no fill. Arrows are inline SVG (see Arrow in the React file). */
+.y-btn{font:14px var(--y-body);padding:10px 18px;border:1px solid var(--y-ink);background:none;color:var(--y-ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center;border-radius:0;outline:0}
+.y-btn:hover{border-color:var(--y-crimson);color:var(--y-crimson)}
+.y-btn:disabled{opacity:.4;cursor:default}.y-btn:disabled:hover{border-color:var(--y-ink);color:var(--y-ink)}
+.y-btn--text{border-color:transparent;text-decoration:underline}.y-btn--bare{border:0;padding-left:0}
+.y-ar{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.1;vertical-align:-1px}
+.y-link{font:14px var(--y-body);color:var(--y-ink);text-decoration:none;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.y-link:hover{color:var(--y-crimson)}
+.y-inline{font-family:var(--y-mono);text-decoration:underline;color:var(--y-crimson)}
+
+/* Segmented control: selected = crimson bold text, others grey. No fill, no accent. */
+.y-seg{display:inline-flex;border:1px solid var(--y-ink)}
+.y-seg button{font:14px var(--y-body);padding:8px 16px;border:0;border-right:1px solid var(--y-ink);background:none;color:var(--y-grey);cursor:pointer;border-radius:0;outline:0}
+.y-seg button:last-child{border:0}.y-seg button[aria-pressed=true]{color:var(--y-crimson);font-weight:700}
+
+/* Inputs: JetBrains Mono 15px text and placeholder, 14px bold Inter names */
+.y-field{display:block}.y-label{display:block;font:700 14px var(--y-body);margin-bottom:6px}
+.y-in{display:block;width:100%;font:15px var(--y-mono);padding:9px 10px;border:1px solid var(--y-ink);background:var(--y-paper);color:var(--y-ink);border-radius:0;outline:0}
+.y-in::placeholder{font-family:var(--y-mono);color:var(--y-grey)}.y-in:focus,.y-in[aria-invalid=true]{border-color:var(--y-crimson)}
+.y-help{font-size:12px;color:var(--y-grey);margin-top:4px;display:block}.y-help--err{color:var(--y-crimson)}
+
+/* Checkbox, radio (both squares), switch. Use <input class="y-check|y-radio|y-switch"> */
+.y-check,.y-radio{appearance:none;width:16px;height:16px;border:1px solid var(--y-ink);background:var(--y-paper);margin:0;position:relative;border-radius:0;vertical-align:middle}
+.y-check:checked:after{content:"";position:absolute;left:4px;top:0;width:5px;height:9px;border:solid var(--y-crimson);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.y-radio:checked:after{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;background:var(--y-crimson)}
+.y-switch{appearance:none;width:36px;height:18px;border:1px solid var(--y-ink);background:var(--y-paper);margin:0;position:relative;border-radius:0;vertical-align:middle}
+.y-switch:after{content:"";position:absolute;top:3px;left:3px;width:10px;height:10px;background:var(--y-ink)}.y-switch:checked:after{left:21px;background:var(--y-crimson)}
+.y-choice{display:inline-flex;gap:8px;align-items:center;font:14px var(--y-body)}
+
+/* Table: crimson mono heads, ink rules top and bottom running edge to edge, light rules between rows */
+.y-table{width:100%;border-collapse:collapse;border-top:1px solid var(--y-ink);border-bottom:1px solid var(--y-ink)}
+.y-table th{font:11px var(--y-mono);color:var(--y-crimson);text-align:left;padding:9px 12px;border-bottom:1px solid var(--y-ink);font-weight:400}
+.y-table td{padding:9px 12px;border-bottom:1px solid var(--y-rule);font-size:13px}
+.y-table tr:last-child td{border-bottom:0}.y-table .y-r{text-align:right;font-family:var(--y-mono)}.y-table tfoot td{border-top:1px solid var(--y-ink);font:700 12px var(--y-mono)}
+
+/* Card and stat tile: plain 1px frame, dividers run to the frame edges, no corner ticks */
+.y-card,.y-stat{border:1px solid var(--y-ink);background:var(--y-paper);padding:14px}
+.y-card-head{display:flex;gap:10px;align-items:center}.y-card-head>div{flex:1}
+.y-logo{width:30px;height:30px;border:1px solid var(--y-ink);display:grid;place-items:center;font:700 13px var(--y-mono)}
+.y-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px -14px 0;padding:10px 14px 0;border-top:1px solid var(--y-grey)}
+.y-stat{min-width:150px}.y-big{font:700 28px var(--y-mono);display:block}
+
+/* Status tags (scheme A) */
+.y-tag{font:11px var(--y-mono);border:1px solid var(--y-ink);padding:3px 8px;display:inline-block;color:var(--y-ink)}
+.y-tag--watch{background:var(--y-gold);border-color:var(--y-gold)}.y-tag--park{border-color:var(--y-blue);color:#3d6270}
+.y-tag--pass{background:var(--y-ink);color:var(--y-onred)}.y-tag--ignore{border-color:#aaa;color:#888}.y-tag--portfolio{border-color:var(--y-crimson);color:var(--y-crimson)}
+
+/* Notes, banners, messages: no fills, no side accents */
+.y-note{border:1px solid var(--y-ink);padding:10px 14px}.y-note--error{border-color:var(--y-crimson)}
+.y-banner{border-top:1px solid var(--y-ink);border-bottom:1px solid var(--y-ink);padding:10px 24px}
+
+/* Board: columns divided by full height 1px rules, no gaps */
+.y-board{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--y-ink);border-bottom:1px solid var(--y-ink)}
+.y-col{padding:10px 14px;border-right:1px solid var(--y-ink);min-height:240px}.y-col:last-child{border:0}
+.y-col-head{font:11px var(--y-mono);color:var(--y-crimson);margin-bottom:8px}
+.y-board .y-card{margin-top:8px;padding:9px 10px;font-size:12px}
+.y-card--drag{border-color:var(--y-crimson)}.y-drop{height:3px;background:var(--y-gold);margin-top:8px}
+
+/* ---- v0.2 ---- */
+/* Sidebar: full height rule at its right edge, rows ruled edge to edge, current = crimson bold */
+.y-sidewrap{display:grid;grid-template-columns:220px 1fr;min-height:100%}
+.y-side{border-right:1px solid var(--y-ink)}
+.y-side a{display:block;padding:10px 24px;border-bottom:1px solid var(--y-rule);font:14px var(--y-body);color:var(--y-ink);text-decoration:none}
+.y-side a:hover{color:var(--y-crimson)}.y-side a[aria-current=page]{color:var(--y-crimson);font-weight:700}.y-side a.y-sub1{padding-left:40px;color:#555}
+
+/* Breadcrumbs (ruled row of cells) */
+.y-crumbs{display:flex;border-top:1px solid var(--y-ink);border-bottom:1px solid var(--y-ink)}
+.y-crumbs a,.y-crumbs span{padding:11px 24px;border-right:1px solid var(--y-rule);font:14px var(--y-body);color:var(--y-ink);text-decoration:none}
+.y-crumbs a:hover{color:var(--y-crimson)}.y-crumbs span{font-weight:700}
+
+/* Tabs and in-page section navigation (ruled cells, edge to edge). Sticky for section nav. */
+.y-tabs{display:flex;border-top:1px solid var(--y-ink);border-bottom:1px solid var(--y-ink);background:var(--y-ground)}
+.y-tabs a,.y-tabs button{flex:1;text-align:center;padding:11px 24px;border:0;border-right:1px solid var(--y-ink);background:none;font:14px var(--y-body);color:var(--y-grey);cursor:pointer;text-decoration:none;border-radius:0;outline:0}
+.y-tabs a:last-child,.y-tabs button:last-child{border-right:0}.y-tabs [aria-current=true],.y-tabs [aria-selected=true]{color:var(--y-crimson);font-weight:700}
+.y-tabs--sticky{position:sticky;top:0;z-index:5}
+
+/* Full-page dialog: the page header stays, the page becomes one focused screen, actions in a ruled bottom row */
+.y-dialog{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--y-ground);z-index:50}
+.y-dialog-body{flex:1;padding:24px;overflow:auto}
+.y-dialog-foot{display:flex;justify-content:flex-end;gap:12px;padding:12px 24px;border-top:1px solid var(--y-ink);background:var(--y-paper)}
+/* Drawer: same ruled head and foot, a panel at the right edge */
+.y-drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);display:flex;flex-direction:column;background:var(--y-paper);border-left:1px solid var(--y-ink);z-index:50}
+.y-drawer-head{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--y-ink)}
+
+/* Empty and error states; loading uses the existing YaliBlueprintLoader inside .y-state */
+.y-state{border:1px dashed var(--y-ink);padding:18px 24px;background:var(--y-paper)}.y-state--error{border:1px solid var(--y-crimson)}
+.y-state p{margin:0 0 8px}.y-state .y-link{font-size:16px}.y-state .y-ar{width:20px;height:20px}.y-state--loading{display:grid;place-items:center;padding:34px}
+
+/* Hero: light or crimson, same layout */
+.y-hero{padding:28px 24px;border-top:1px solid var(--y-ink);border-bottom:1px solid var(--y-ink)}
+.y-hero .y-d1{font-size:34px;max-width:560px}.y-hero--red{background:var(--y-crimson);color:var(--y-onred);border:0}.y-hero--red .y-d1,.y-hero--red .y-link{color:var(--y-onred)}
+
+/* Lists, key/value lists, disclosure: all rules touch the edges */
+.y-list{border-top:1px solid var(--y-ink)}
+.y-list>*{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border-bottom:1px solid var(--y-rule);font:14px var(--y-body)}
+.y-list--kv span{color:var(--y-grey)}.y-list--kv b{font:400 14px var(--y-mono)}
+.y-disc>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border:0;border-bottom:1px solid var(--y-rule);background:none;font:14px var(--y-body);color:var(--y-ink);cursor:pointer;text-align:left;border-radius:0;outline:0}
+.y-disc-panel{padding:10px 24px;border-bottom:1px solid var(--y-rule);font:13px var(--y-body);color:#555}
+
+/* Dropdown menu, tooltip */
+.y-menu{display:inline-block;border:1px solid var(--y-ink);background:var(--y-paper)}
+.y-menu a{display:block;padding:9px 16px;border-bottom:1px solid var(--y-rule);font:14px var(--y-body);color:var(--y-ink);text-decoration:none}.y-menu a:last-child{border:0}.y-menu a:hover{color:var(--y-crimson)}
+.y-tip{border:1px solid var(--y-ink);background:var(--y-paper);font:12px var(--y-body);padding:5px 9px}
+
+/* Steps: ruled row, current crimson bold, done ink, rest grey */
+.y-steps{display:flex;border-top:1px solid var(--y-ink);border-bottom:1px solid var(--y-ink)}
+.y-steps span{flex:1;padding:12px 24px;border-right:1px solid var(--y-rule);font:13px var(--y-mono);color:var(--y-grey)}.y-steps .y-done{color:var(--y-ink)}.y-steps [aria-current=step]{color:var(--y-crimson);font-weight:700}
+
+/* Quote: quote in JetBrains Mono, name in Inter, rule edge to edge above */
+.y-quote{border-top:1px solid var(--y-ink);padding:14px 24px 0}.y-quote p{font:18px/1.5 var(--y-mono);margin:0 0 8px;max-width:640px}.y-quote cite{font:14px var(--y-body);font-style:normal;color:var(--y-grey)}
+
+/* Chart colours: ink bars, one crimson highlight, crimson ramp for parts of a whole, light rule gridlines, direct labels */
+:root{--y-ramp-1:#830d35;--y-ramp-2:#a2384f;--y-ramp-3:#c46a80;--y-ramp-4:#dca2b3;--y-ramp-5:#efd2dc}
+
+/* ---- v0.3 ---- */
+/* Email shell (inline these when sending; the structure is what matters): ink strip, crimson hero, body, small print. All rules run to the email edges. */
+.y-email{max-width:560px;margin:0 auto;background:var(--y-ground);border:1px solid var(--y-ink)}
+.y-email-strip{background:var(--y-ink);color:var(--y-onred);font:10px var(--y-mono);padding:10px 24px;letter-spacing:.1em}
+.y-email-hero{background:var(--y-crimson);padding:26px 24px}.y-email-hero h1{font:700 24px var(--y-mono);color:var(--y-onred);margin:12px 0 0}
+.y-email-body{padding:20px 0}.y-email-body>p,.y-email-body>.y-btnrow{padding:0 24px}
+.y-email-foot{border-top:1px solid var(--y-rule);padding:12px 24px;font:12px var(--y-body);color:var(--y-grey)}
+
+/* Slides: 1280x720 canvas. Crimson slides: title #efefef (never gold). Separator slides and covers keep the existing rotating patterns from the site repo. */
+.y-slide{position:relative;width:1280px;height:720px;background:var(--y-ground);color:var(--y-ink);overflow:hidden;display:flex;flex-direction:column}
+.y-slide--red{background:var(--y-crimson);color:var(--y-onred);justify-content:center;padding:0 80px}.y-slide--red .y-d1{color:var(--y-onred);font-size:56px}
+.y-slide-top{display:flex;gap:12px;align-items:center;padding:20px 48px;font:12px var(--y-mono);border-bottom:1px solid var(--y-ink)}.y-slide-top i{flex:1;height:1px;background:var(--y-ink)}
+.y-slide-body{flex:1;padding:24px 48px}.y-slide-no{position:absolute;right:32px;bottom:24px;font:12px var(--y-mono);padding:6px 12px}
+.y-slide-no:before,.y-slide-no:after{content:"";position:absolute;width:8px;height:8px;border:solid currentColor}.y-slide-no:before{left:0;top:0;border-width:1px 0 0 1px}.y-slide-no:after{right:0;bottom:0;border-width:0 1px 1px 0}
+
+/* Card media variants (photo cards keep their existing look) */
+.y-card--media{padding:0;overflow:hidden}.y-card-media{height:110px;border-bottom:1px solid var(--y-ink);display:grid;place-items:center;font:700 12px var(--y-mono);background:#c9c6c2}
+.y-card-cap{padding:9px 14px;font:13px var(--y-body)}.y-card-text{padding:14px}
+.y-card--filler{border:1px dashed var(--y-ink);background:none;min-height:150px}
+
+/* Avatar: square, 1px frame, grayscale photo or initials */
+.y-avatar{display:inline-grid;place-items:center;border:1px solid var(--y-ink);background:#c9c6c2;font-family:var(--y-mono);overflow:hidden}
+.y-avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.y-avatar--32{width:32px;height:32px;font-size:11px}.y-avatar--48{width:48px;height:48px;font-size:14px}.y-avatar--80{width:80px;height:80px;font-size:20px}
+
+/* App shell and sign-in */
+.y-shell{display:grid;grid-template-rows:auto 1fr;min-height:100vh;background:var(--y-ground)}.y-shell-main{display:grid;grid-template-columns:220px 1fr}
+.y-auth{max-width:420px;margin:40px auto;border:1px solid var(--y-ink);background:var(--y-paper);padding:24px}
+.y-otp{display:flex;gap:8px}.y-otp input{width:44px;height:52px;border:1px solid var(--y-ink);background:var(--y-paper);font:22px var(--y-mono);text-align:center;border-radius:0;outline:0}.y-otp input:focus{border-color:var(--y-crimson)}
+
+/* Document page and letterhead: documents only carry the page marker with corner marks */
+.y-doc{max-width:794px;margin:0 auto;background:var(--y-paper);border:1px solid var(--y-ink);min-height:1123px;display:flex;flex-direction:column}.y-doc-body{flex:1;padding:24px 48px}
+
+/* Save bar and document footer (body font, not mono) */
+.y-savebar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--y-ink);background:var(--y-paper);padding:10px 24px;z-index:40}
+.y-docfoot{display:flex;justify-content:space-between;border-top:1px solid var(--y-ink);padding:10px 24px;font:12px var(--y-body);color:var(--y-grey)}
+
+/* Night theme (team ops page): apply .y-night on the root */
+.y-night{--y-ground:#363636;--y-paper:#2b2b2b;--y-ink:#efefef;--y-rule:rgba(239,239,239,.35);--y-grey:#b9b5b1;background:#363636;color:#efefef}
+.y-night .y-mark{color:#363636}.y-night [aria-current=page],.y-night .y-side a[aria-current=page]{color:#f0a0b8}
+
+/* ---- Layout primitives (v0.3.1) ---- */
+:root{--y-gap-xs:4px;--y-gap-s:8px;--y-gap-m:16px;--y-gap-l:24px;--y-gap-xl:40px}
+.y-page{background:var(--y-ground);color:var(--y-ink);font:14px/1.55 var(--y-body);min-height:100vh;display:flex;flex-direction:column}
+.y-page>main{flex:1}
+.y-section{padding:var(--y-gap-l) 0}
+.y-page>*:not(.y-bleed):not(main),.y-page main>*:not(.y-bleed),.y-section>*:not(.y-bleed){margin-left:24px;margin-right:24px}
+.y-stack{display:flex;flex-direction:column;gap:var(--y-gap-m)}.y-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--y-gap-m)}
+.y-row--end{justify-content:flex-end}.y-row--between{justify-content:space-between}.y-row--top{align-items:flex-start}
+.y-gap-xs{gap:var(--y-gap-xs)}.y-gap-s{gap:var(--y-gap-s)}.y-gap-m{gap:var(--y-gap-m)}.y-gap-l{gap:var(--y-gap-l)}.y-gap-xl{gap:var(--y-gap-xl)}
+.y-grid{display:grid;gap:var(--y-gap-l)}.y-cols-1{grid-template-columns:1fr}.y-cols-2{grid-template-columns:repeat(2,1fr)}.y-cols-3{grid-template-columns:repeat(3,1fr)}.y-cols-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:760px){.y-cols-2,.y-cols-3,.y-cols-4{grid-template-columns:1fr}.y-sidewrap,.y-shell-main{grid-template-columns:1fr}}
+.y-text--small{font-size:12px}.y-text--mono{font-family:var(--y-mono)}.y-text--grey{color:var(--y-grey)}.y-text--bold{font-weight:700}
+.y-bleed{margin-left:0;margin-right:0}

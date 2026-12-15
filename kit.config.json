@@ -1,0 +1,7 @@
+{
+  "migrated": [],
+  "exempt": [
+    "src/app/layout.js",
+    "src/app/not-found.js"
+  ]
+}
