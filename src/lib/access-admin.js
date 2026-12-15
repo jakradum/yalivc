@@ -4,6 +4,7 @@
 // LP portal access, data room access, both or neither. Server-side only.
 import { listDocs, patchDoc, createDoc } from './private-docs.js';
 import { supa, enc } from './lp-data/rest.js';
+import { welcomeEmail } from './sign-in/welcome.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const cleanEmail = (e) => String(e || '').trim().toLowerCase();
@@ -47,12 +48,41 @@ export async function setAccess({ email, name, lp, dr, by }) {
     ...(lp && !wasLp ? { lpAddedBy: by, lpAddedAt: now } : {}),
     ...(dr && !wasDr ? { drAddedBy: by, drAddedAt: now } : {}),
   });
+  // The welcome email goes out once per area, the first time it is switched on for a person
+  // (lpWelcomedAt / drWelcomedAt). Turning access off and on again never sends another.
+  const toWelcome = new Set();
+  const welcomeStamp = (d, wasLp, wasDr) => ({
+    ...(lp && !wasLp && !d.lpWelcomedAt ? (toWelcome.add('portal'), { lpWelcomedAt: now }) : {}),
+    ...(dr && !wasDr && !d.drWelcomedAt ? (toWelcome.add('dataroom'), { drWelcomedAt: now }) : {}),
+  });
   let doc;
   if (found.length) {
     // Duplicate records for one email would make sign-in ambiguous: change them all.
-    for (const r of found) doc = await patchDoc(r.id, (d) => ({ ...d, ...flags, ...stamp, ...addStamp(lpOn(d), drOn(d)), ...(name && !d.name ? { name: String(name).trim().slice(0, 120) } : {}) }));
+    for (const r of found) doc = await patchDoc(r.id, (d) => ({ ...d, ...flags, ...stamp, ...addStamp(lpOn(d), drOn(d)), ...welcomeStamp(d, lpOn(d), drOn(d)), ...(name && !d.name ? { name: String(name).trim().slice(0, 120) } : {}) }));
   } else {
-    doc = await createDoc('portalUser', { email, name: String(name || '').trim().slice(0, 120) || undefined, source: 'portal', noAccess: false, isGiftCityLP: false, ...flags, ...stamp, ...addStamp(false, false) });
+    const fresh = { email, name: String(name || '').trim().slice(0, 120) || undefined, source: 'portal', noAccess: false, isGiftCityLP: false, ...flags, ...stamp, ...addStamp(false, false) };
+    doc = await createDoc('portalUser', { ...fresh, ...welcomeStamp({}, false, false) });
+  }
+  for (const kind of toWelcome) {
+    try { await sendWelcome(kind, email, doc.name); }
+    catch (err) {
+      console.error(`welcome email (${kind}) failed: ${err.message}`);
+      // Release the stamp so the next time access is switched on it can still be sent.
+      const field = kind === 'portal' ? 'lpWelcomedAt' : 'drWelcomedAt';
+      doc = await patchDoc(doc._id, (d) => { const { [field]: _gone, ...rest } = d; return rest; });
+    }
   }
   return personOf(doc);
+}
+
+async function sendWelcome(kind, to, name) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error('RESEND_API_KEY is not set');
+  const m = welcomeEmail(kind, { name });
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: 'Yali Partners <noreply@yali.vc>', to: [to], subject: m.subject, html: m.html }),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}`);
 }

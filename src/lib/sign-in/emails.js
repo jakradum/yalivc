@@ -38,7 +38,7 @@ const STYLE = `
     .body, .footer, .header { padding-left: 24px; padding-right: 24px; }
   }`;
 
-function page(place, title, label, heroTitle, body) {
+export function page(place, title, label, heroTitle, body) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
